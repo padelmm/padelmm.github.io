@@ -14,6 +14,14 @@ running an older minor version may not understand a newer code.
 
 ## [Unreleased]
 
+Nothing yet.
+
+---
+
+## [0.7.0] — 2026-12-06
+
+Easier reading for everyone at the court.
+
 ### Added
 - Text size setting (Session menu and Setup): Default, Large, Larger, Largest. Player names and small labels grow, the smallest text the most (9 px labels become 14 px at Largest). Scores and the court layout keep their size. Saved per phone and never part of a share code.
 
@@ -543,7 +551,8 @@ the project moved to formal versioning.
 - Feedback channel piggybacks on GitHub's authentication for spam
   protection; no email address appears anywhere in the bundle.
 
-[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.6.4...HEAD
+[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/padelmm/padelmm.github.io/compare/v0.6.4...v0.7.0
 [0.6.4]: https://github.com/padelmm/padelmm.github.io/compare/v0.6.3...v0.6.4
 [0.6.3]: https://github.com/padelmm/padelmm.github.io/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/padelmm/padelmm.github.io/compare/v0.6.1...v0.6.2
