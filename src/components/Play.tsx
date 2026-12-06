@@ -141,12 +141,12 @@ export default function Play() {
               <span>Round</span>
               <span className="lcd-num text-cyan-300">{currentRound.number}</span>
               {currentRound.kind === 'final' && (
-                <span className="rounded-full bg-yellow-400/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-yellow-300 ring-1 ring-yellow-400/30">
+                <span className="rounded-full bg-yellow-400/20 px-2 py-0.5 text-3xs font-bold uppercase tracking-[0.18em] text-yellow-300 ring-1 ring-yellow-400/30">
                   Final
                 </span>
               )}
             </h1>
-            <span className="text-[10px] uppercase tracking-wider text-slate-400">
+            <span className="text-3xs uppercase tracking-wider text-slate-400">
               Sum {config.targetTotal}
             </span>
           </header>
@@ -193,7 +193,7 @@ export default function Play() {
                 </button>
               </div>
               {drawHistory.length > 1 && (
-                <span className="text-[10px] text-slate-500">
+                <span className="text-3xs text-slate-500">
                   Draw {drawIndex + 1} of {drawHistory.length}
                 </span>
               )}
@@ -217,11 +217,11 @@ export default function Play() {
                   }
                 >
                   <div className="mb-2 flex items-center justify-between">
-                    <h2 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+                    <h2 className="text-3xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                       Court {g.court}
                     </h2>
                     {isRecorded && (
-                      <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                      <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-3xs font-semibold uppercase tracking-wider text-emerald-300">
                         Saved
                       </span>
                     )}
@@ -229,7 +229,7 @@ export default function Play() {
 
                   <div className="mb-3 grid grid-cols-2 gap-2 text-xs">
                     <div className="rounded-lg border border-cyan-400/20 bg-cyan-500/10 px-2 py-1.5">
-                      <div className="text-[9px] uppercase tracking-wider text-cyan-300/80">
+                      <div className="text-4xs uppercase tracking-wider text-cyan-300/80">
                         Team A
                       </div>
                       <div className="mt-0.5 flex flex-wrap gap-1">
@@ -247,7 +247,7 @@ export default function Play() {
                       </div>
                     </div>
                     <div className="rounded-lg border border-amber-400/20 bg-amber-500/10 px-2 py-1.5">
-                      <div className="text-[9px] uppercase tracking-wider text-amber-300/80">
+                      <div className="text-4xs uppercase tracking-wider text-amber-300/80">
                         Team B
                       </div>
                       <div className="mt-0.5 flex flex-wrap gap-1">
@@ -298,7 +298,7 @@ export default function Play() {
           </ul>
 
           {restingNames.length > 0 && (
-            <p className="text-center text-[10px] text-slate-500">
+            <p className="text-center text-3xs text-slate-500">
               Tap any player name to swap them with anyone, including resting players.
             </p>
           )}

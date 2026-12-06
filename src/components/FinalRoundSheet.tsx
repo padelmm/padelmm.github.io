@@ -59,7 +59,7 @@ export default function FinalRoundSheet({ open, mode, onClose, onConfirm }: Prop
         <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-white/20" />
         <header className="mb-3 flex items-baseline justify-between">
           <h2 className="flex items-baseline gap-2 text-base font-semibold text-slate-100">
-            <span className="rounded-full bg-yellow-400/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-yellow-300 ring-1 ring-yellow-400/30">
+            <span className="rounded-full bg-yellow-400/20 px-2 py-0.5 text-3xs font-bold uppercase tracking-[0.18em] text-yellow-300 ring-1 ring-yellow-400/30">
               Final
             </span>
             <span>Preview</span>
@@ -75,7 +75,7 @@ export default function FinalRoundSheet({ open, mode, onClose, onConfirm }: Prop
 
         {preview ? (
           <>
-            <p className="mb-3 text-[11px] text-slate-400">
+            <p className="mb-3 text-2xs text-slate-400">
               Top {preview.needed} of {preview.totalActive} active players, seeded by{' '}
               <span className="text-slate-200">{mode === 'wins' ? 'wins' : 'points'}</span>.
               Court 1 is the strongest court.
@@ -88,16 +88,16 @@ export default function FinalRoundSheet({ open, mode, onClose, onConfirm }: Prop
                   className="rounded-2xl border border-yellow-400/15 bg-yellow-400/5 p-3"
                 >
                   <div className="mb-2 flex items-baseline justify-between">
-                    <h3 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-300/80">
+                    <h3 className="text-3xs font-semibold uppercase tracking-[0.2em] text-yellow-300/80">
                       Court {c.court}
                     </h3>
-                    <span className="text-[9px] uppercase tracking-wider text-slate-500">
+                    <span className="text-4xs uppercase tracking-wider text-slate-500">
                       seeded
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="rounded-lg border border-cyan-400/20 bg-cyan-500/10 px-2 py-1.5">
-                      <div className="text-[9px] uppercase tracking-wider text-cyan-300/80">
+                      <div className="text-4xs uppercase tracking-wider text-cyan-300/80">
                         Team A
                       </div>
                       <div className="mt-0.5 text-cyan-100">
@@ -105,7 +105,7 @@ export default function FinalRoundSheet({ open, mode, onClose, onConfirm }: Prop
                       </div>
                     </div>
                     <div className="rounded-lg border border-amber-400/20 bg-amber-500/10 px-2 py-1.5">
-                      <div className="text-[9px] uppercase tracking-wider text-amber-300/80">
+                      <div className="text-4xs uppercase tracking-wider text-amber-300/80">
                         Team B
                       </div>
                       <div className="mt-0.5 text-amber-100">
@@ -118,7 +118,7 @@ export default function FinalRoundSheet({ open, mode, onClose, onConfirm }: Prop
             </ol>
 
             {preview.restingPlayerIds.length > 0 && (
-              <p className="mb-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-[11px] text-amber-300/80">
+              <p className="mb-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-2xs text-amber-300/80">
                 <span className="uppercase tracking-wider text-amber-300/60">
                   Sitting out
                 </span>{' '}

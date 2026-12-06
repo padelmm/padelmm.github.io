@@ -67,7 +67,7 @@ export default function ImportSessionForm({ onImported }: Props) {
         onChange={(e) => setText(e.target.value)}
         placeholder="Paste a share code (PADELMM/v2/...). If it was split into parts, paste them all here — any order."
         rows={4}
-        className="w-full resize-none rounded-md border border-white/10 bg-black/40 p-2 font-mono text-[11px] leading-tight text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+        className="w-full resize-none rounded-md border border-white/10 bg-black/40 p-2 font-mono text-2xs leading-tight text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
       />
       <button
         type="button"

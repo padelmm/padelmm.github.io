@@ -156,7 +156,7 @@ export default function AddGameSheet({ roundId, onClose, onResult }: Props) {
         </header>
 
         <div className="flex flex-col gap-3">
-          <p className="text-[11px] text-slate-400">
+          <p className="text-2xs text-slate-400">
             Pick 2 players per team, then set the score. The new game
             is saved immediately and counts toward ranking.
           </p>
@@ -181,13 +181,13 @@ export default function AddGameSheet({ roundId, onClose, onResult }: Props) {
                 <div className="mb-1.5 flex items-baseline justify-between">
                   <span
                     className={
-                      'text-[10px] font-semibold uppercase tracking-[0.2em] ' +
+                      'text-3xs font-semibold uppercase tracking-[0.2em] ' +
                       labelColour
                     }
                   >
                     Team {team}
                   </span>
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500">
+                  <span className="text-3xs uppercase tracking-wider text-slate-500">
                     {list.length} / 2
                   </span>
                 </div>
@@ -223,10 +223,10 @@ export default function AddGameSheet({ roundId, onClose, onResult }: Props) {
               colour gradient + LCD digits stay consistent. */}
           <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-3">
             <div className="mb-1.5 flex items-baseline justify-between">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+              <span className="text-3xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Score
               </span>
-              <span className="text-[10px] uppercase tracking-wider text-slate-500">
+              <span className="text-3xs uppercase tracking-wider text-slate-500">
                 sum {config.targetTotal}
               </span>
             </div>

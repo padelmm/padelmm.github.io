@@ -57,7 +57,7 @@ export default function Players() {
     <div className="flex flex-col gap-3 px-4 pb-24 pt-4">
       <header className="flex items-baseline justify-between">
         <h1 className="text-xl font-bold">Players</h1>
-        <span className="text-[10px] uppercase tracking-wider text-slate-400">
+        <span className="text-3xs uppercase tracking-wider text-slate-400">
           {activeCount} active · {players.length} total
         </span>
       </header>
@@ -102,12 +102,12 @@ export default function Players() {
           </button>
         </div>
         {duplicate && trimmed.length > 0 && (
-          <p className="mt-1.5 text-[11px] text-amber-300">Name already in the list.</p>
+          <p className="mt-1.5 text-2xs text-amber-300">Name already in the list.</p>
         )}
         {players.length >= 16 && (
-          <p className="mt-1.5 text-[11px] text-amber-300">Maximum is 16 players.</p>
+          <p className="mt-1.5 text-2xs text-amber-300">Maximum is 16 players.</p>
         )}
-        <p className="mt-2 text-[10px] text-slate-500">
+        <p className="mt-2 text-3xs text-slate-500">
           Tip: to replace a player on the court, add the new player here, go to{' '}
           <span className="text-cyan-300">Round</span>, tap the departing player's chip
           and choose the new one from the list.
@@ -138,7 +138,7 @@ export default function Players() {
               />
               <span
                 className={
-                  'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ring-1 ' +
+                  'shrink-0 rounded-full px-2 py-0.5 text-3xs font-semibold uppercase tracking-wider ring-1 ' +
                   statusClasses[p.status]
                 }
               >
@@ -147,7 +147,7 @@ export default function Players() {
             </div>
             {mixAmericano && (
               <div className="flex items-center gap-2">
-                <span className="text-[10px] uppercase tracking-wider text-slate-500">Gender</span>
+                <span className="text-3xs uppercase tracking-wider text-slate-500">Gender</span>
                 <div className="flex flex-1 gap-1.5">
                   {(
                     [

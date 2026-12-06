@@ -87,7 +87,7 @@ export default function ScoreSlider({ target, scoreA, disabled, onChange }: Prop
           aria-label="Score split. Drag right to award the right team, left to award the left team."
           aria-valuetext={`${a} to ${b}`}
         />
-        <div className="mt-0.5 flex justify-between px-1 text-[9px] uppercase tracking-wider text-slate-500">
+        <div className="mt-0.5 flex justify-between px-1 text-4xs uppercase tracking-wider text-slate-500">
           <span>{target}</span>
           <span>0</span>
           <span>{target}</span>

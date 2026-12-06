@@ -106,13 +106,13 @@ export default function Splash({
         >
           {buttonLabel}
         </button>
-        <p className="mt-3 text-center text-[10px] uppercase tracking-widest text-slate-500">
+        <p className="mt-3 text-center text-3xs uppercase tracking-widest text-slate-500">
           v{__APP_VERSION__} · offline-first · no accounts
         </p>
 
         {showFeedback && (
           <>
-            <p className="mt-2 text-center text-[10px] uppercase tracking-widest text-slate-500">
+            <p className="mt-2 text-center text-3xs uppercase tracking-widest text-slate-500">
               Made by{' '}
               <a
                 href={CREATOR_URL}
@@ -134,7 +134,7 @@ export default function Splash({
               >
                 Send feedback
               </a>
-              <span className="px-2 text-center text-[10px] uppercase tracking-widest text-slate-500">
+              <span className="px-2 text-center text-3xs uppercase tracking-widest text-slate-500">
                 opens a public GitHub issue · please don't include personal info
               </span>
             </div>

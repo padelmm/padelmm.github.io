@@ -25,7 +25,7 @@ export default function ThemeToggle() {
     <div className="glass flex flex-col gap-2 rounded-2xl p-3">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-medium text-slate-200">Theme</h3>
-        <span className="text-[10px] uppercase tracking-widest text-slate-500">
+        <span className="text-3xs uppercase tracking-widest text-slate-500">
           {mode === 'auto' ? `Auto · ${resolved}` : resolved}
         </span>
       </div>
@@ -58,7 +58,7 @@ export default function ThemeToggle() {
         })}
       </div>
 
-      <p className="text-[10px] text-slate-500">
+      <p className="text-3xs text-slate-500">
         Auto follows your phone&apos;s appearance. Light uses the
         One&nbsp;Cisco Design glass spec; dark is the original Blue
         Lions look.

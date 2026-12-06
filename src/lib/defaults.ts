@@ -27,6 +27,7 @@
 
 import type { SessionConfig, TournamentType } from './types';
 import type { ThemeMode } from './theme';
+import type { TextSize } from './text-size';
 
 export type { TournamentType };
 
@@ -62,6 +63,9 @@ export const APP_DEFAULTS = {
 
   /** Default theme for new installs. See `theme.ts` for resolution. */
   theme: 'dark' as ThemeMode,
+
+  /** Default text size. See `text-size.ts`; 'default' matches the original layout. */
+  textSize: 'default' as TextSize,
 
   // --- Match scoring -----------------------------------------------------
 

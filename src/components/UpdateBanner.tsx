@@ -34,10 +34,10 @@ export default function UpdateBanner() {
           ↻
         </span>
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em]">
+          <p className="text-3xs font-bold uppercase tracking-[0.2em]">
             Update ready
           </p>
-          <p className="truncate text-[11px] text-slate-900/85">
+          <p className="truncate text-2xs text-slate-900/85 bigtext:whitespace-normal">
             Reload to switch to the latest version. Your players and scores stay.
           </p>
         </div>

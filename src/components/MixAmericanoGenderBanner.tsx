@@ -30,11 +30,11 @@ export default function MixAmericanoGenderBanner({ emphasizePlayerId }: Props) {
       <p className="text-xs font-semibold text-amber-200">
         Mix Americano — gender missing
       </p>
-      <p className="mt-0.5 text-[11px] text-amber-100/90">
+      <p className="mt-0.5 text-2xs text-amber-100/90">
         Set <span className="font-medium">M</span> or{' '}
         <span className="font-medium">F</span> for: {names}
       </p>
-      <p className="mt-1 text-[10px] text-slate-400">
+      <p className="mt-1 text-3xs text-slate-400">
         {emphasizePlayerId
           ? 'Tap M or F on each highlighted player below.'
           : 'Players tab → set gender. Generate round and re-shuffle stay blocked until fixed.'}

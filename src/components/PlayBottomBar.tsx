@@ -36,7 +36,7 @@ export default function PlayBottomBar() {
     return (
       <div className="px-4 py-2 text-center">
         <p className="text-xs text-slate-400">Save all court scores to continue</p>
-        <p className="text-[10px] text-slate-500">
+        <p className="text-3xs text-slate-500">
           {recordedCount} of {totalGames} saved
         </p>
       </div>
@@ -48,8 +48,8 @@ export default function PlayBottomBar() {
     return (
       <div className="px-4 py-2.5 text-center" role="status">
         <p className="text-xs font-semibold text-amber-200">Set gender (M/F) first</p>
-        <p className="mt-0.5 text-[10px] text-amber-100/90">{names}</p>
-        <p className="mt-1 text-[10px] text-slate-500">Players tab — round cannot generate yet</p>
+        <p className="mt-0.5 text-3xs text-amber-100/90">{names}</p>
+        <p className="mt-1 text-3xs text-slate-500">Players tab — round cannot generate yet</p>
       </div>
     );
   }
@@ -59,7 +59,7 @@ export default function PlayBottomBar() {
   return (
     <div className="px-4 py-2.5">
       {error && (
-        <p className="mb-2 rounded-lg border border-amber-400/30 bg-amber-500/15 px-2 py-1.5 text-center text-[11px] text-amber-100">
+        <p className="mb-2 rounded-lg border border-amber-400/30 bg-amber-500/15 px-2 py-1.5 text-center text-2xs text-amber-100">
           {error}
         </p>
       )}

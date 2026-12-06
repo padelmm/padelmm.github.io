@@ -87,8 +87,10 @@ export default function PlayerSwapSheet({ open, fromPlayerId, onClose, onSwap, r
                   className="mb-2 flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-3 text-left transition active:scale-[0.99] hover:bg-white/10"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-base font-medium text-slate-100">{p.name}</div>
-                    <div className="mt-0.5 flex items-center gap-2 text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="truncate text-base font-medium text-slate-100 bigtext:whitespace-normal">
+                      {p.name}
+                    </div>
+                    <div className="mt-0.5 flex items-center gap-2 text-3xs uppercase tracking-wider text-slate-400">
                       {pos && <span>{pos}</span>}
                       {p.status === 'paused' && (
                         <span className="rounded-full bg-amber-500/20 px-1.5 py-0.5 text-amber-300">
@@ -104,7 +106,7 @@ export default function PlayerSwapSheet({ open, fromPlayerId, onClose, onSwap, r
                   </div>
                   <span
                     className={
-                      'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ring-1 ' +
+                      'shrink-0 rounded-full px-2 py-0.5 text-3xs font-semibold uppercase tracking-wider ring-1 ' +
                       (isResting
                         ? 'bg-amber-500/15 text-amber-300 ring-amber-500/30'
                         : 'bg-cyan-500/15 text-cyan-300 ring-cyan-500/30')

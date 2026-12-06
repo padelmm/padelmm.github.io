@@ -116,25 +116,25 @@ export default function RoundSettings({ showLiveAdvice = false }: Props) {
                 >
                   {opt.label}
                 </span>
-                <span className="mt-0.5 block text-[11px] text-slate-400">{opt.description}</span>
+                <span className="mt-0.5 block text-2xs text-slate-400">{opt.description}</span>
               </button>
             );
           })}
         </div>
         {showLiveAdvice && hasRecordedGames && (
-          <p className="rounded-lg border border-amber-400/25 bg-amber-500/10 px-2.5 py-2 text-[11px] text-amber-100/90">
+          <p className="rounded-lg border border-amber-400/25 bg-amber-500/10 px-2.5 py-2 text-2xs text-amber-100/90">
             Games already played — changing format only affects{' '}
             <span className="font-medium">new</span> rounds. Past draws stay as they
             were. Tap another format twice to confirm.
           </p>
         )}
         {pendingTournament && (
-          <p className="text-[11px] font-medium text-amber-200">
+          <p className="text-2xs font-medium text-amber-200">
             Tap {tournamentLabel(pendingTournament)} again to switch format.
           </p>
         )}
         {config.tournament === 'mix-americano' && (
-          <p className="text-[11px] text-amber-200/90">
+          <p className="text-2xs text-amber-200/90">
             Set each player&apos;s gender on the Players tab before generating rounds.
           </p>
         )}
@@ -143,7 +143,7 @@ export default function RoundSettings({ showLiveAdvice = false }: Props) {
       <div className="mt-4 flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3 text-sm">
           <span>Points per game</span>
-          <span className="text-[10px] uppercase tracking-wider text-slate-500">
+          <span className="text-3xs uppercase tracking-wider text-slate-500">
             sum
           </span>
         </div>
@@ -195,7 +195,7 @@ export default function RoundSettings({ showLiveAdvice = false }: Props) {
           <div className="mt-2 flex items-center justify-between gap-3 text-sm">
             <span className="text-slate-400">
               Custom value
-              <span className="ml-2 text-[10px] uppercase tracking-wider text-slate-500">
+              <span className="ml-2 text-3xs uppercase tracking-wider text-slate-500">
                 {APP_DEFAULTS.pointsPerGameMin}–{APP_DEFAULTS.pointsPerGameMax} ·
                 even
               </span>
@@ -235,7 +235,7 @@ export default function RoundSettings({ showLiveAdvice = false }: Props) {
       </label>
 
       {showLiveAdvice && (
-        <p className="mt-4 rounded-lg border border-white/5 bg-white/5 px-3 py-2 text-[11px] text-slate-400">
+        <p className="mt-4 rounded-lg border border-white/5 bg-white/5 px-3 py-2 text-2xs text-slate-400">
           Changes apply to rounds generated from here on. Saved scores in past
           rounds keep their original points target.
         </p>

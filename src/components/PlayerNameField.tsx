@@ -90,7 +90,7 @@ export default function PlayerNameField({
         }}
       />
       {duplicate && (
-        <p className="mt-1 text-[11px] text-amber-300">Name already in the list.</p>
+        <p className="mt-1 text-2xs text-amber-300">Name already in the list.</p>
       )}
     </div>
   );

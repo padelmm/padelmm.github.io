@@ -168,7 +168,7 @@ export default function NumberStepper({
           className="lcd-num min-w-0 flex-1 bg-transparent text-center text-2xl font-bold text-cyan-300 tabular-nums caret-cyan-400 focus:outline-none"
         />
         {unit && (
-          <span className="shrink-0 text-[10px] uppercase tracking-wider text-slate-500">
+          <span className="shrink-0 text-3xs uppercase tracking-wider text-slate-500">
             {unit}
           </span>
         )}

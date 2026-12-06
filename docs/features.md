@@ -45,6 +45,7 @@ The welcome / About tagline lives separately in
 ## Appearance
 
 - Dark and light theme (Settings / Session).
+- Text size: Default, Large, Larger, Largest — bigger names and small labels; scores and courts keep their size.
 - Blue Lions translucent LCD design.
 - Installable PWA with offline support and auto-update banner.
 

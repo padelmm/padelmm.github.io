@@ -14,7 +14,11 @@ running an older minor version may not understand a newer code.
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+- Text size setting (Session menu and Setup): Default, Large, Larger, Largest. Player names and small labels grow, the smallest text the most (9 px labels become 14 px at Largest). Scores and the court layout keep their size. Saved per phone and never part of a share code.
+
+### Changed
+- At the larger text sizes, long names wrap instead of being cut off in History, Ranking, and the swap sheet, and the tab bar stays on screen on narrow phones. The Default size looks exactly as before.
 
 ---
 

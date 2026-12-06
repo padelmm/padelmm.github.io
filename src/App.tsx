@@ -96,7 +96,7 @@ export default function App() {
                 type="button"
                 onClick={() => setTab(t.id)}
                 className={
-                  'flex flex-1 flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium transition ' +
+                  'flex min-w-0 flex-1 flex-col items-center gap-0.5 px-2 py-1 text-2xs font-medium transition bigtext:px-0 ' +
                   (active ? 'text-cyan-300' : 'text-slate-400 active:text-slate-200')
                 }
                 aria-current={active ? 'page' : undefined}

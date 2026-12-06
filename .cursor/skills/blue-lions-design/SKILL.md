@@ -15,14 +15,14 @@ in `tailwind.config.js#theme.extend` and the utility classes in
 Defined under `theme.extend.colors.bl` and used as `bg-bl-navy`,
 `text-bl-cyan`, etc.
 
-| Token        | Hex      | Role |
-|--------------|----------|------|
-| `bl-navy`    | `#0a1428` | Page background, deep base |
-| `bl-deep`    | `#0f1f3d` | Background gradient top |
-| `bl-ink`     | `#1a2a4a` | Lifted surfaces |
-| `bl-mist`    | `#243558` | Hover / pressed surfaces |
-| `bl-gold`    | `#facc15` | Final round, podium, attention |
-| `bl-cyan`    | `#22d3ee` | Primary action, LCD glow, score balance |
+| Token     | Hex       | Role                                    |
+| --------- | --------- | --------------------------------------- |
+| `bl-navy` | `#0a1428` | Page background, deep base              |
+| `bl-deep` | `#0f1f3d` | Background gradient top                 |
+| `bl-ink`  | `#1a2a4a` | Lifted surfaces                         |
+| `bl-mist` | `#243558` | Hover / pressed surfaces                |
+| `bl-gold` | `#facc15` | Final round, podium, attention          |
+| `bl-cyan` | `#22d3ee` | Primary action, LCD glow, score balance |
 
 Accent role conventions (don't break these):
 
@@ -57,12 +57,22 @@ System sans for everything; the mono stack (`SF Mono` family) is reserved
 for `.lcd-num` numbers. Never use bold weights heavier than `font-bold`;
 the LCD glow already provides emphasis.
 
+Sizes `text-4xs` (9px), `text-3xs` (10px), `text-2xs` (11px) and
+`text-xs`…`text-xl` follow the per-phone Text size setting through the
+`--fs-*` variables in `index.css`. Never write `text-[Npx]`: it ignores
+the setting. `text-2xl` and up (LCD digits) are fixed on purpose.
+
+When larger text breaks a layout, fix it with the `bigtext:` variant
+(active at Large, Larger, Largest) so Default stays pixel-identical,
+e.g. `truncate bigtext:whitespace-normal` for names. Check new screens
+at Largest on a 320px-wide viewport.
+
 ## Layout conventions
 
 - Mobile-first. All layouts are designed for a single hand on a phone.
 - Standard container: `flex flex-col gap-3 px-4 pb-24 pt-4`. The `pb-24`
   reserves space for the bottom nav.
-- Section headers: `text-[10px] uppercase tracking-[0.2em] text-slate-400`.
+- Section headers: `text-3xs uppercase tracking-[0.2em] text-slate-400`.
   Use within `<section>` blocks or as standalone `<h2>` between buttons.
 - Safe-area top padding on first-screen surfaces (Splash, AppHeader,
   Setup): `pt-[max(env(safe-area-inset-top),Xrem)]` so the iOS notch

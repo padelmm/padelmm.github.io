@@ -242,6 +242,9 @@ Tools for managing the session itself.
   to be fetched and activated. Players, scores, rounds, and settings are
   kept (they live in browser storage, not in the JS bundle). Useful when
   a new feature has been released and you want it right now.
+- **Text size** — Default, Large, Larger, or Largest. Makes player
+  names and small labels easier to read; scores and the court layout
+  keep their size. Saved on this phone only (also on the Setup screen).
 - **About** — re-opens the Blue Lions welcome panel (logo, name,
   version) and exposes a **Send feedback** button that opens a public
   GitHub issue. Filing requires a GitHub account (this is what keeps

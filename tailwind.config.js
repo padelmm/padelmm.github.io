@@ -1,3 +1,14 @@
+import plugin from "tailwindcss/plugin";
+
+// Sizes come from `--fs-*` in index.css so the Text size preference can
+// grow them. Line heights are ratios of the size, which keeps the
+// Default level pixel-identical to Tailwind's stock values. `2xl` and up
+// stay stock: those are the LCD digits and headings that already read well.
+const scaled = (token, lineHeight) => [
+  `var(--fs-${token})`,
+  lineHeight ? { lineHeight: `calc(var(--fs-${token}) * ${lineHeight})` } : {},
+];
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
@@ -32,7 +43,25 @@ export default {
       backdropBlur: {
         xs: "2px",
       },
+      fontSize: {
+        "4xs": scaled("4xs"),
+        "3xs": scaled("3xs"),
+        "2xs": scaled("2xs"),
+        xs: scaled("xs", "4 / 3"),
+        sm: scaled("sm", "10 / 7"),
+        base: scaled("base", "1.5"),
+        lg: scaled("lg", "14 / 9"),
+        xl: scaled("xl", "1.4"),
+      },
     },
   },
-  plugins: [],
+  plugins: [
+    // `bigtext:` applies only when the Text size preference is above Default.
+    plugin(({ addVariant }) => {
+      addVariant(
+        "bigtext",
+        ':root:is([data-text-size="large"],[data-text-size="larger"],[data-text-size="largest"]) &',
+      );
+    }),
+  ],
 };

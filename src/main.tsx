@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import { PwaProvider } from './lib/pwa';
 import { applyTheme, themeStorage } from './lib/theme';
+import { applyTextSize, textSizeStorage } from './lib/text-size';
 import './index.css';
 
 // Service-worker registration is handled inside <PwaProvider /> via the
@@ -13,6 +14,7 @@ import './index.css';
 // first paint already uses the correct surface tokens (no flash from
 // dark -> light or vice versa). `applyTheme` is idempotent.
 applyTheme(themeStorage.get());
+applyTextSize(textSizeStorage.get());
 
 const rootEl = document.getElementById('root');
 if (!rootEl) throw new Error('Root element #root not found');

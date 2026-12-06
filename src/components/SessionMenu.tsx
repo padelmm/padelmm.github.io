@@ -6,6 +6,7 @@ import ImportSessionForm from './ImportSessionForm';
 import RoundSettings from './RoundSettings';
 import Splash from './Splash';
 import ThemeToggle from './ThemeToggle';
+import TextSizeControl from './TextSizeControl';
 
 export default function SessionMenu() {
   const status = useSession((s) => s.status);
@@ -113,7 +114,7 @@ export default function SessionMenu() {
       </header>
 
       <section className="glass flex flex-col gap-2 rounded-2xl p-3">
-        <h2 className="text-[10px] uppercase tracking-[0.2em] text-slate-400">Share</h2>
+        <h2 className="text-3xs uppercase tracking-[0.2em] text-slate-400">Share</h2>
         <p className="text-xs text-slate-400">
           Hand off the session to another phone: copy the text and paste it into
           Import on the other phone.
@@ -138,7 +139,7 @@ export default function SessionMenu() {
 
         {exportResult && (
           <div className="flex flex-col gap-2">
-            <p className="text-[11px] text-slate-400">
+            <p className="text-2xs text-slate-400">
               {exportResult.isSingle
                 ? `Fits in one message (${exportResult.chars.toLocaleString()} chars).`
                 : `Too big for one message — split into ${exportResult.chunks.length} parts (${exportResult.chars.toLocaleString()} chars total). Send all parts.`}
@@ -161,10 +162,10 @@ export default function SessionMenu() {
                     <span>
                       {copied === i ? '✓ Copied' : `Copy part ${i + 1} of ${exportResult.chunks.length}`}
                     </span>
-                    <span className="font-mono text-[10px] text-slate-400">{c.length} ch</span>
+                    <span className="font-mono text-3xs text-slate-400">{c.length} ch</span>
                   </button>
                 ))}
-                <p className="text-[10px] text-slate-500">
+                <p className="text-3xs text-slate-500">
                   Send each part as its own message. The other phone can paste them
                   all together (any order) into Import.
                 </p>
@@ -184,7 +185,7 @@ export default function SessionMenu() {
                 value={exportResult.full}
                 onClick={(e) => (e.target as HTMLTextAreaElement).select()}
                 rows={5}
-                className="mt-2 w-full resize-none rounded-md bg-black/40 p-2 font-mono text-[10px] leading-tight text-slate-300"
+                className="mt-2 w-full resize-none rounded-md bg-black/40 p-2 font-mono text-3xs leading-tight text-slate-300"
               />
             </details>
           </div>
@@ -201,14 +202,14 @@ export default function SessionMenu() {
         * inline above the Start button. */}
       {status !== 'setup' && (
         <>
-          <h2 className="mt-2 px-1 text-[10px] uppercase tracking-[0.2em] text-slate-400">
+          <h2 className="mt-2 px-1 text-3xs uppercase tracking-[0.2em] text-slate-400">
             Round settings
           </h2>
           <RoundSettings showLiveAdvice />
         </>
       )}
 
-      <h2 className="mt-2 px-1 text-[10px] uppercase tracking-[0.2em] text-slate-400">
+      <h2 className="mt-2 px-1 text-3xs uppercase tracking-[0.2em] text-slate-400">
         Session control
       </h2>
 
@@ -267,16 +268,17 @@ export default function SessionMenu() {
         {confirmReset ? 'Tap again to confirm — clears everything' : 'New mix & match (clear data)'}
       </button>
 
-      <p className="glass rounded-xl px-3 py-3 text-[11px] text-slate-400">
+      <p className="glass rounded-xl px-3 py-3 text-2xs text-slate-400">
         Everything is stored only on this phone. Nothing is uploaded. Use Share above to
         hand off mid-session.
       </p>
 
-      <h2 className="mt-2 px-1 text-[10px] uppercase tracking-[0.2em] text-slate-400">
+      <h2 className="mt-2 px-1 text-3xs uppercase tracking-[0.2em] text-slate-400">
         Preferences
       </h2>
 
       <ThemeToggle />
+      <TextSizeControl />
 
       <button
         type="button"
@@ -286,7 +288,7 @@ export default function SessionMenu() {
       >
         {reloading ? 'Reloading…' : 'Reload app (keep all data)'}
       </button>
-      <p className="px-2 -mt-1 text-center text-[10px] text-slate-500">
+      <p className="px-2 -mt-1 text-center text-3xs text-slate-500">
         Forces the latest version. Players, scores, and settings are kept.
       </p>
 

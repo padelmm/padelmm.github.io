@@ -31,7 +31,7 @@ export default function AppHeader() {
         draggable={false}
       />
       <div className="min-w-0 leading-tight">
-        <p className="text-[9px] uppercase tracking-[0.3em] text-cyan-300/80">
+        <p className="text-4xs uppercase tracking-[0.3em] text-cyan-300/80">
           Blue Lions
         </p>
         <p className="truncate text-xs font-semibold text-slate-100">

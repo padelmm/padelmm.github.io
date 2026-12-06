@@ -5,6 +5,7 @@ import { useTheme } from '../lib/use-theme';
 import ImportSessionForm from './ImportSessionForm';
 import PlayerNameField from './PlayerNameField';
 import RoundSettings from './RoundSettings';
+import TextSizeControl from './TextSizeControl';
 
 export default function Setup() {
   const players = useSession((s) => s.players);
@@ -61,7 +62,7 @@ export default function Setup() {
           draggable={false}
         />
         <div>
-          <p className="text-[10px] uppercase tracking-[0.3em] text-cyan-300/80">Blue Lions</p>
+          <p className="text-3xs uppercase tracking-[0.3em] text-cyan-300/80">Blue Lions</p>
           <h1 className="text-xl font-bold leading-tight">Mix &amp; Match</h1>
         </div>
       </header>
@@ -70,7 +71,7 @@ export default function Setup() {
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-slate-200">Continuing from another phone?</h2>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-2xs text-slate-400">
               Paste a share code to pick up where the previous host left off.
             </p>
           </div>
@@ -177,6 +178,8 @@ export default function Setup() {
       </section>
 
       <RoundSettings />
+
+      <TextSizeControl />
 
 
       <div className="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-md border-t border-white/10 bg-bl-navy/85 px-4 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-3 backdrop-blur-md">

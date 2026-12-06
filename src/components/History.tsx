@@ -97,7 +97,7 @@ export default function History() {
     <div className="flex flex-col gap-3 px-4 pb-24 pt-4">
       <header className="flex items-baseline justify-between">
         <h1 className="text-xl font-bold">History</h1>
-        <span className="text-[10px] uppercase tracking-wider text-slate-400">
+        <span className="text-3xs uppercase tracking-wider text-slate-400">
           {rounds.length} round{rounds.length === 1 ? '' : 's'} · {totalGames} game
           {totalGames === 1 ? '' : 's'}
         </span>
@@ -129,28 +129,28 @@ export default function History() {
                   <span>Round</span>
                   <span className="lcd-num text-base text-cyan-300">{r.number}</span>
                   {isFinal && (
-                    <span className="rounded-full bg-yellow-400/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.18em] text-yellow-300 ring-1 ring-yellow-400/30">
+                    <span className="rounded-full bg-yellow-400/20 px-1.5 py-0.5 text-4xs font-bold uppercase tracking-[0.18em] text-yellow-300 ring-1 ring-yellow-400/30">
                       final
                     </span>
                   )}
                   {isCurrent && !isFinal && (
-                    <span className="rounded-full bg-cyan-500/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-cyan-300 ring-1 ring-cyan-500/30">
+                    <span className="rounded-full bg-cyan-500/15 px-1.5 py-0.5 text-4xs font-semibold uppercase tracking-wider text-cyan-300 ring-1 ring-cyan-500/30">
                       current
                     </span>
                   )}
                 </h2>
                 <div className="flex flex-col items-end gap-0.5 text-right">
-                  <span className="text-[10px] uppercase tracking-wider text-slate-400">
+                  <span className="text-3xs uppercase tracking-wider text-slate-400">
                     {formatTime(r.createdAt)} · {recordedGames}/{r.games.length}
                   </span>
-                  <span className="text-[9px] font-medium uppercase tracking-wider text-slate-500">
+                  <span className="text-4xs font-medium uppercase tracking-wider text-slate-500">
                     {tournamentLabel(r.tournament ?? config.tournament)}
                   </span>
                 </div>
               </header>
 
               {r.restingPlayerIds.length > 0 && (
-                <p className="mb-2 text-[11px] text-amber-300/80">
+                <p className="mb-2 text-2xs text-amber-300/80">
                   <span className="uppercase tracking-wider text-amber-300/60">
                     Resting
                   </span>{' '}
@@ -159,7 +159,7 @@ export default function History() {
               )}
 
               {r.games.length === 0 ? (
-                <p className="mb-2 rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-[11px] italic text-slate-500">
+                <p className="mb-2 rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-2xs italic text-slate-500">
                   No games in this round.
                 </p>
               ) : (
@@ -178,20 +178,20 @@ export default function History() {
                           (isEditing ? ' ring-1 ring-cyan-400/40' : '')
                         }
                       >
-                        <div className="flex items-center gap-2">
-                          <span className="w-12 shrink-0 text-[10px] uppercase tracking-wider text-slate-400">
+                        <div className="flex items-center gap-2 bigtext:flex-wrap bigtext:gap-y-1">
+                          <span className="w-12 shrink-0 text-3xs uppercase tracking-wider text-slate-400 bigtext:w-auto bigtext:basis-full">
                             Court {g.court}
                           </span>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-baseline gap-2">
-                              <span className="truncate text-cyan-200/90">
+                              <span className="truncate text-cyan-200/90 bigtext:whitespace-normal bigtext:[overflow-wrap:anywhere]">
                                 {g.teamA.playerIds
                                   .map((id) => nameOf(id, players))
                                   .join(' + ')}
                               </span>
                             </div>
                             <div className="flex items-baseline gap-2">
-                              <span className="truncate text-amber-200/90">
+                              <span className="truncate text-amber-200/90 bigtext:whitespace-normal bigtext:[overflow-wrap:anywhere]">
                                 {g.teamB.playerIds
                                   .map((id) => nameOf(id, players))
                                   .join(' + ')}
@@ -216,7 +216,7 @@ export default function History() {
                                 </span>
                               </>
                             ) : (
-                              <span className="text-[10px] uppercase tracking-wider text-slate-500">
+                              <span className="text-3xs uppercase tracking-wider text-slate-500">
                                 pending
                               </span>
                             )}
@@ -229,7 +229,7 @@ export default function History() {
                               }
                               aria-label={isEditing ? 'Close editor' : 'Edit game'}
                               className={
-                                'rounded-md px-2 py-1 text-[11px] transition active:scale-95 ' +
+                                'rounded-md px-2 py-1 text-2xs transition active:scale-95 ' +
                                 (isEditing
                                   ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/40'
                                   : 'text-slate-400 hover:bg-white/10 hover:text-slate-200')
@@ -244,7 +244,7 @@ export default function History() {
                                 isConfirmingDelete ? 'Confirm delete' : 'Delete game'
                               }
                               className={
-                                'rounded-md px-2 py-1 text-[11px] transition active:scale-95 ' +
+                                'rounded-md px-2 py-1 text-2xs transition active:scale-95 ' +
                                 (isConfirmingDelete
                                   ? 'bg-rose-500 text-slate-900'
                                   : 'text-slate-400 hover:bg-rose-500/15 hover:text-rose-300')
@@ -259,7 +259,7 @@ export default function History() {
                           <div className="mt-3 flex flex-col gap-3 border-t border-white/10 pt-3">
                             <div className="grid grid-cols-2 gap-2 text-xs">
                               <div className="rounded-lg border border-cyan-400/20 bg-cyan-500/10 px-2 py-1.5">
-                                <div className="text-[9px] uppercase tracking-wider text-cyan-300/80">
+                                <div className="text-4xs uppercase tracking-wider text-cyan-300/80">
                                   Team A
                                 </div>
                                 <div className="mt-0.5 flex flex-wrap gap-1">
@@ -278,7 +278,7 @@ export default function History() {
                                 </div>
                               </div>
                               <div className="rounded-lg border border-amber-400/20 bg-amber-500/10 px-2 py-1.5">
-                                <div className="text-[9px] uppercase tracking-wider text-amber-300/80">
+                                <div className="text-4xs uppercase tracking-wider text-amber-300/80">
                                   Team B
                                 </div>
                                 <div className="mt-0.5 flex flex-wrap gap-1">
@@ -304,7 +304,7 @@ export default function History() {
                               onChange={(scoreA) => setScore(r.id, g.id, scoreA)}
                             />
 
-                            <p className="text-center text-[10px] text-slate-500">
+                            <p className="text-center text-3xs text-slate-500">
                               Tap a player to swap with anyone in the session. Score
                               changes save instantly.
                             </p>
@@ -326,7 +326,7 @@ export default function History() {
               <button
                 type="button"
                 onClick={() => setAddGameRoundId(r.id)}
-                className="mt-2 w-full rounded-lg border border-dashed border-white/15 bg-white/0 px-2 py-1.5 text-[11px] font-medium text-slate-400 transition active:scale-[0.99] hover:border-white/30 hover:bg-white/5 hover:text-slate-200"
+                className="mt-2 w-full rounded-lg border border-dashed border-white/15 bg-white/0 px-2 py-1.5 text-2xs font-medium text-slate-400 transition active:scale-[0.99] hover:border-white/30 hover:bg-white/5 hover:text-slate-200"
               >
                 + Add game
               </button>

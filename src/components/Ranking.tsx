@@ -81,7 +81,7 @@ export default function Ranking() {
                 onClick={() => setRankingMode(m)}
                 aria-pressed={active}
                 className={
-                  'rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider transition ' +
+                  'rounded-full px-3 py-1 text-3xs font-bold uppercase tracking-wider transition ' +
                   (active
                     ? 'bg-cyan-500 text-slate-900 shadow-lcd'
                     : 'text-slate-400 active:scale-95 hover:text-slate-200')
@@ -138,21 +138,21 @@ export default function Ranking() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="truncate text-base font-medium text-slate-100">
+                      <span className="truncate text-base font-medium text-slate-100 bigtext:whitespace-normal">
                         {s.name}
                       </span>
                       {s.status === 'paused' && (
-                        <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-300 ring-1 ring-amber-500/30">
+                        <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-4xs font-semibold uppercase tracking-wider text-amber-300 ring-1 ring-amber-500/30">
                           paused
                         </span>
                       )}
                       {s.status === 'left' && (
-                        <span className="rounded-full bg-slate-700/40 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-slate-400 ring-1 ring-slate-600/40">
+                        <span className="rounded-full bg-slate-700/40 px-1.5 py-0.5 text-4xs font-semibold uppercase tracking-wider text-slate-400 ring-1 ring-slate-600/40">
                           left
                         </span>
                       )}
                     </div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-3xs uppercase tracking-wider text-slate-400">
                       {mode === 'wins' ? (
                         <>
                           {s.gamesPlayed} g · {s.total} pts
@@ -175,7 +175,7 @@ export default function Ranking() {
                     <div className="lcd-num text-2xl font-bold text-cyan-300">
                       {mode === 'wins' ? s.wins : s.total}
                     </div>
-                    <div className="text-[9px] uppercase tracking-wider text-slate-500">
+                    <div className="text-4xs uppercase tracking-wider text-slate-500">
                       {mode === 'wins' ? 'wins' : 'pts'}
                     </div>
                   </div>
@@ -192,7 +192,7 @@ export default function Ranking() {
                       <CircleGlyph kind="minus" size="md" />
                     </button>
                     <div className="min-w-20 text-center">
-                      <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                      <div className="text-3xs uppercase tracking-wider text-slate-400">
                         bonus
                       </div>
                       <div className="lcd-num text-2xl font-bold text-slate-100">
@@ -231,10 +231,10 @@ export default function Ranking() {
             {hasFinal ? '✓ Final round played' : 'Start final round'}
           </button>
           {finalDisabledReason && (
-            <p className="px-2 text-center text-[11px] text-slate-500">{finalDisabledReason}</p>
+            <p className="px-2 text-center text-2xs text-slate-500">{finalDisabledReason}</p>
           )}
           {canStartFinal && (
-            <p className="px-2 text-center text-[11px] text-slate-500">
+            <p className="px-2 text-center text-2xs text-slate-500">
               Top {neededForFinal} of {activeCount} active players, seeded by{' '}
               {mode === 'wins' ? 'wins' : 'points'}.
             </p>

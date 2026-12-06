@@ -22,6 +22,60 @@
   );
   --play-action-max: 4.25rem;
   --bottom-dock-max: calc(var(--tab-bar-height) + var(--play-action-max));
+
+  /*
+   * Text size scale (see `lib/text-size.ts` and `tailwind.config.js`).
+   * Default is Tailwind's stock scale plus the old 9/10/11px labels.
+   * Larger levels grow the smallest text most, so captions catch up
+   * with names instead of everything inflating evenly.
+   */
+  --fs-4xs: 0.5625rem; /*  9px */
+  --fs-3xs: 0.625rem; /* 10px */
+  --fs-2xs: 0.6875rem; /* 11px */
+  --fs-xs: 0.75rem; /* 12px */
+  --fs-sm: 0.875rem; /* 14px */
+  --fs-base: 1rem; /* 16px */
+  --fs-lg: 1.125rem; /* 18px */
+  --fs-xl: 1.25rem; /* 20px */
+}
+
+:root[data-text-size='large'] {
+  --fs-4xs: 0.6875rem; /* 11px */
+  --fs-3xs: 0.75rem; /* 12px */
+  --fs-2xs: 0.8125rem; /* 13px */
+  --fs-xs: 0.875rem; /* 14px */
+  --fs-sm: 0.96875rem; /* 15.5px */
+  --fs-base: 1.0625rem; /* 17px */
+  --fs-lg: 1.1875rem; /* 19px */
+  --fs-xl: 1.28125rem; /* 20.5px */
+  --tab-bar-height: calc(3.5rem + max(env(safe-area-inset-bottom, 0px), 0.25rem));
+  --play-action-max: 4.5rem;
+}
+
+:root[data-text-size='larger'] {
+  --fs-4xs: 0.78125rem; /* 12.5px */
+  --fs-3xs: 0.84375rem; /* 13.5px */
+  --fs-2xs: 0.90625rem; /* 14.5px */
+  --fs-xs: 1rem; /* 16px */
+  --fs-sm: 1.0625rem; /* 17px */
+  --fs-base: 1.15625rem; /* 18.5px */
+  --fs-lg: 1.25rem; /* 20px */
+  --fs-xl: 1.3125rem; /* 21px */
+  --tab-bar-height: calc(3.75rem + max(env(safe-area-inset-bottom, 0px), 0.25rem));
+  --play-action-max: 4.75rem;
+}
+
+:root[data-text-size='largest'] {
+  --fs-4xs: 0.875rem; /* 14px */
+  --fs-3xs: 0.9375rem; /* 15px */
+  --fs-2xs: 1rem; /* 16px */
+  --fs-xs: 1.125rem; /* 18px */
+  --fs-sm: 1.1875rem; /* 19px */
+  --fs-base: 1.25rem; /* 20px */
+  --fs-lg: 1.3125rem; /* 21px */
+  --fs-xl: 1.375rem; /* 22px */
+  --tab-bar-height: calc(4rem + max(env(safe-area-inset-bottom, 0px), 0.25rem));
+  --play-action-max: 5rem;
 }
 
 html,
