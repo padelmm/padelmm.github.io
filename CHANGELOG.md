@@ -18,6 +18,17 @@ Nothing yet.
 
 ---
 
+## [0.7.1] — 2026-12-12
+
+Fair rests for late arrivals and returning players.
+
+### Fixed
+- Players back from Paused or Left, and late arrivals, play the very next round. Before, the missed rounds didn't count, so they looked like the least-rested player and were benched first, and often again a game or two later.
+- Nobody sits out two rounds in a row while others keep playing. Before, once rest counts evened out, someone who had just rested could be picked to rest again.
+- Mexicano no longer benches the lowest-ranked players every round; who rests follows the same fair rotation, and courts are still seeded by ranking.
+
+---
+
 ## [0.7.0] — 2026-12-06
 
 Easier reading for everyone at the court.
@@ -551,7 +562,8 @@ the project moved to formal versioning.
 - Feedback channel piggybacks on GitHub's authentication for spam
   protection; no email address appears anywhere in the bundle.
 
-[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/padelmm/padelmm.github.io/compare/v0.6.4...v0.7.0
 [0.6.4]: https://github.com/padelmm/padelmm.github.io/compare/v0.6.3...v0.6.4
 [0.6.3]: https://github.com/padelmm/padelmm.github.io/compare/v0.6.2...v0.6.3

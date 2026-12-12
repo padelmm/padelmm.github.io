@@ -70,8 +70,10 @@ This is where you play.
 
 - **Generate first round / Generate next round** — draws teams across as
   many courts as you have players for (4 players per court). Anyone over
-  capacity sits out; the app rotates rests so playing time stays even,
-  and it spreads partnerships across the night. The button stays disabled
+  capacity sits out; the app rotates rests so playing time stays even
+  (nobody sits out twice in a row while others keep playing), and it
+  spreads partnerships across the night. In Mexicano the same rotation
+  picks who rests, and courts are seeded by ranking among those playing. The button stays disabled
   (*"Save all scores to continue"*) until every court in the current round
   is saved.
 - **⟳ Re-shuffle teams** — re-rolls the *current* round's teams. Only
@@ -127,6 +129,9 @@ Manage the roster mid-session without leaving the game.
     stay on the board.
 
 Toggle status back to **Active** at any time to bring someone back in.
+Late arrivals and returning players play the very next round, then
+join the normal rest rotation. Rounds they missed are not "banked", so
+they don't take games away from the players who stayed.
 
 ### 🏆 Ranking
 

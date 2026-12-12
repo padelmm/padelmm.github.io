@@ -21,14 +21,67 @@ function shuffle<T>(arr: readonly T[], random: Random = defaultRandom): T[] {
   return out;
 }
 
-function countRestsByPlayer(rounds: readonly Round[]): Map<PlayerId, number> {
-  const counts = new Map<PlayerId, number>();
-  for (const round of rounds) {
-    for (const id of round.restingPlayerIds) {
-      counts.set(id, (counts.get(id) ?? 0) + 1);
+interface RestPriority {
+  /** Rests earned; higher plays sooner. */
+  credit: Map<PlayerId, number>;
+  /** Index of the last round the player sat out or was away; -1 if never. */
+  lastOut: Map<PlayerId, number>;
+  /** Players who missed the previous round (paused, left, or not yet added). */
+  returning: Set<PlayerId>;
+}
+
+/**
+ * Who has earned a game. A round on the bench adds one credit. A round
+ * missed while away does not bank credit; instead the player is lifted to
+ * the most-rested player present, so they play the next round and then
+ * rotate normally, without taking games from players who stayed.
+ */
+function restPriority(players: readonly Player[], rounds: readonly Round[]): RestPriority {
+  const credit = new Map<PlayerId, number>(players.map((p) => [p.id, 0]));
+  const lastOut = new Map<PlayerId, number>();
+  let returning = new Set<PlayerId>();
+  rounds.forEach((round, index) => {
+    const present = new Set<PlayerId>(round.restingPlayerIds);
+    for (const g of round.games) {
+      for (const id of [...g.teamA.playerIds, ...g.teamB.playerIds]) present.add(id);
     }
-  }
-  return counts;
+    for (const id of round.restingPlayerIds) {
+      credit.set(id, (credit.get(id) ?? 0) + 1);
+      lastOut.set(id, index);
+    }
+    let top = 0;
+    for (const id of present) top = Math.max(top, credit.get(id) ?? 0);
+    returning = new Set();
+    for (const p of players) {
+      if (present.has(p.id)) continue;
+      credit.set(p.id, Math.max(credit.get(p.id) ?? 0, top));
+      lastOut.set(p.id, index);
+      returning.add(p.id);
+    }
+  });
+  return { credit, lastOut, returning };
+}
+
+/**
+ * Most credit first. On equal credit, whoever sat out most recently plays,
+ * so nobody is benched twice in a row while others keep playing; returning
+ * players win any remaining tie. Then random.
+ */
+function byRestPriority<T extends { id: PlayerId }>(
+  list: readonly T[],
+  { credit, lastOut, returning }: RestPriority,
+  random: Random,
+): T[] {
+  const key = (p: T): [number, number, number] => [
+    credit.get(p.id) ?? 0,
+    lastOut.get(p.id) ?? -1,
+    returning.has(p.id) ? 1 : 0,
+  ];
+  return shuffle(list, random).sort((a, b) => {
+    const ka = key(a);
+    const kb = key(b);
+    return kb[0] - ka[0] || kb[1] - ka[1] || kb[2] - ka[2];
+  });
 }
 
 function pairKey(a: PlayerId, b: PlayerId): string {
@@ -531,11 +584,7 @@ export function generateAmericanoRound({
 
   const courts = Math.min(config.maxCourts, Math.floor(active.length / 4));
   const playingCount = courts * 4;
-  const rests = countRestsByPlayer(rounds);
-
-  const orderedByRests = shuffle(active, random).sort(
-    (a, b) => (rests.get(b.id) ?? 0) - (rests.get(a.id) ?? 0),
-  );
+  const orderedByRests = byRestPriority(active, restPriority(players, rounds), random);
 
   const playingIds = orderedByRests.slice(0, playingCount).map((p) => p.id);
   const restingIds = orderedByRests.slice(playingCount).map((p) => p.id);
@@ -556,12 +605,15 @@ export function generateAmericanoRound({
  * Mexicano — rank active players by points, assign courts by rank
  * (1–4 on court 1, 5–8 on court 2, …). Within each quartet pair
  * strongest + weakest vs the middle two (same seeding as final round).
- * Lowest-ranked players rest when there are more players than courts×4.
+ * When there are more players than courts×4, who rests follows the same
+ * rotation as Americano, so the bottom of the table is not benched every
+ * round; courts are then seeded by rank among those playing.
  */
 export function generateMexicanoRound({
   players,
   rounds,
   config,
+  random = defaultRandom,
 }: GenerateRoundInput): GenerateRoundResult {
   const active = players.filter((p) => p.status === 'active');
   if (active.length < 4) {
@@ -570,13 +622,12 @@ export function generateMexicanoRound({
 
   const courts = Math.min(config.maxCourts, Math.floor(active.length / 4));
   const playingCount = courts * 4;
-  const activeIds = new Set(active.map((p) => p.id));
-  const ranked = sortByPoints(computeStats(players, rounds)).filter((s) =>
-    activeIds.has(s.playerId),
+  const ordered = byRestPriority(active, restPriority(players, rounds), random);
+  const playingSet = new Set(ordered.slice(0, playingCount).map((p) => p.id));
+  const restingIds = ordered.slice(playingCount).map((p) => p.id);
+  const playingRanked = sortByPoints(computeStats(players, rounds)).filter((s) =>
+    playingSet.has(s.playerId),
   );
-
-  const playingRanked = ranked.slice(0, playingCount);
-  const restingIds = ranked.slice(playingCount).map((s) => s.playerId);
   const initialScore = Math.floor(config.targetTotal / 2);
 
   const games: Game[] = [];
@@ -648,12 +699,9 @@ export function generateMixAmericanoRound({
     return { round: null, message: 'Not enough balanced genders for a court.' };
   }
 
-  const rests = countRestsByPlayer(rounds);
-  const restSort = (a: Player, b: Player) =>
-    (rests.get(b.id) ?? 0) - (rests.get(a.id) ?? 0);
-
-  const menQueue = shuffle(men, random).sort(restSort);
-  const womenQueue = shuffle(women, random).sort(restSort);
+  const priority = restPriority(players, rounds);
+  const menQueue = byRestPriority(men, priority, random);
+  const womenQueue = byRestPriority(women, priority, random);
 
   const pickedMen = menQueue.slice(0, courts * 2);
   const pickedWomen = womenQueue.slice(0, courts * 2);

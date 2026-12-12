@@ -6,7 +6,7 @@ import {
   previewFinalRound,
 } from './teams';
 import { mulberry32 } from './random';
-import type { Player, Round, SessionConfig } from './types';
+import type { Player, Round, SessionConfig, TournamentType } from './types';
 
 function makePlayers(n: number): Player[] {
   return Array.from({ length: n }, (_, i) => ({
@@ -349,7 +349,7 @@ describe('generateMexicanoRound', () => {
     expect(g.teamB.playerIds).toHaveLength(2);
   });
 
-  it('rests lowest-ranked players when there are more than courts×4', () => {
+  it('rests the extra players when there are more than courts×4', () => {
     const players = makePlayers(6);
     const result = generateMexicanoRound({
       players,
@@ -437,6 +437,86 @@ describe('generateMixAmericanoRound', () => {
     // rest-queue seating sat near 1/2.
     expect(rate).toBeGreaterThan(0.15);
     expect(rate).toBeLessThan(0.45);
+  });
+});
+
+describe('generateRound — who rests', () => {
+  /** Plays `count` rounds; `away(round)` lists players paused that round. */
+  function playNight(
+    tournament: TournamentType,
+    n: number,
+    courts: number,
+    count: number,
+    away: (round: number) => string[],
+    seed: number,
+  ): Record<string, string> {
+    const random = mulberry32(seed);
+    const players = makePlayers(n).map((p, i) => ({
+      ...p,
+      gender: (i % 2 ? 'f' : 'm') as 'm' | 'f',
+    }));
+    const config = { ...baseConfig, maxCourts: courts, tournament };
+    const rounds: Round[] = [];
+    const log: Record<string, string> = Object.fromEntries(players.map((p) => [p.id, '']));
+    for (let rd = 1; rd <= count; rd++) {
+      const out = away(rd);
+      for (const p of players) p.status = out.includes(p.id) ? 'paused' : 'active';
+      const round = generateRound({ players, rounds, config, random }).round!;
+      for (const g of round.games) {
+        g.recorded = true;
+        g.teamA.score = Math.floor(random() * 25);
+        g.teamB.score = 24 - g.teamA.score;
+      }
+      rounds.push(round);
+      const playing = new Set(
+        round.games.flatMap((g) => [...g.teamA.playerIds, ...g.teamB.playerIds]),
+      );
+      for (const p of players) {
+        log[p.id] += playing.has(p.id) ? 'P' : round.restingPlayerIds.includes(p.id) ? 'R' : '-';
+      }
+    }
+    return log;
+  }
+
+  const formats: TournamentType[] = ['mix-and-match', 'mexicano', 'mix-americano'];
+
+  it.each(formats)('%s: a player back from a pause plays the first round back', (format) => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const log = playNight(format, 10, 2, 8, (rd) => (rd <= 3 ? ['p10'] : []), seed);
+      expect(log.p10).toMatch(/^---P/);
+    }
+  });
+
+  it.each(formats)('%s: a late arrival plays immediately', (format) => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const log = playNight(format, 12, 2, 8, (rd) => (rd <= 4 ? ['p12'] : []), seed);
+      expect(log.p12).toMatch(/^----P/);
+    }
+  });
+
+  it.each(formats)('%s: nobody sits out two rounds in a row', (format) => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const log = playNight(format, 10, 2, 12, (rd) => (rd >= 4 && rd <= 6 ? ['p3'] : []), seed);
+      for (const line of Object.values(log)) expect(line).not.toContain('RR');
+    }
+  });
+
+  it('a returning player does not take games from players who stayed', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const log = playNight('mix-and-match', 10, 2, 12, (rd) => (rd <= 5 ? ['p10'] : []), seed);
+      const games = Object.entries(log)
+        .filter(([id]) => id !== 'p10')
+        .map(([, line]) => line.split('P').length - 1);
+      expect(Math.max(...games) - Math.min(...games)).toBeLessThanOrEqual(1);
+      expect(log.p10!.slice(5).split('R').length - 1).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it('mexicano does not bench the bottom of the table every round', () => {
+    const log = playNight('mexicano', 10, 2, 10, () => [], 7);
+    for (const line of Object.values(log)) {
+      expect(line.split('R').length - 1).toBe(2);
+    }
   });
 });
 
