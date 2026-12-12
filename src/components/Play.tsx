@@ -117,7 +117,7 @@ export default function Play() {
   };
 
   return (
-    <div className="flex flex-col gap-4 px-4 pb-[calc(var(--bottom-dock-max)+0.75rem)] pt-4">
+    <div className="flex flex-col gap-4 px-4 pb-6 pt-4">
       <MixAmericanoGenderBanner />
 
       {notice && (

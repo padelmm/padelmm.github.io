@@ -81,7 +81,7 @@ export default function History() {
 
   if (sorted.length === 0) {
     return (
-      <div className="flex flex-col gap-3 px-4 pb-24 pt-4">
+      <div className="flex flex-col gap-3 px-4 pb-6 pt-4">
         <header>
           <h1 className="text-xl font-bold">History</h1>
         </header>
@@ -94,7 +94,7 @@ export default function History() {
   }
 
   return (
-    <div className="flex flex-col gap-3 px-4 pb-24 pt-4">
+    <div className="flex flex-col gap-3 px-4 pb-6 pt-4">
       <header className="flex items-baseline justify-between">
         <h1 className="text-xl font-bold">History</h1>
         <span className="text-3xs uppercase tracking-wider text-slate-400">

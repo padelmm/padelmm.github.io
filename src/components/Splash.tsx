@@ -62,7 +62,7 @@ export default function Splash({
   const tagline = aboutTagline.trim();
 
   return (
-    <div className="flex min-h-[100dvh] flex-col items-center justify-between px-6 pb-10 pt-[max(env(safe-area-inset-top),2.5rem)]">
+    <div className="flex min-h-full flex-col items-center justify-between px-6 pb-10 pt-[max(env(safe-area-inset-top),2.5rem)]">
       <div className="flex-1" />
 
       <div className="flex w-full max-w-sm flex-col items-center gap-5">

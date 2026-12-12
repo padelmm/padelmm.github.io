@@ -64,7 +64,7 @@ export default function Ranking() {
   };
 
   return (
-    <div className="flex flex-col gap-3 px-4 pb-24 pt-4">
+    <div className="flex flex-col gap-3 px-4 pb-6 pt-4">
       <header className="flex items-center justify-between gap-3">
         <h1 className="text-xl font-bold">Ranking</h1>
         <div

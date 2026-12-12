@@ -18,6 +18,15 @@ Nothing yet.
 
 ---
 
+## [0.7.2] — 2026-12-12
+
+Bottom bars stay at the bottom on iPhone.
+
+### Fixed
+- The bottom tab bar (and Setup's Start session bar) no longer gets stuck in the middle of the screen on iPhone after typing a name. The app is now a fixed frame where only the middle scrolls, and the page snaps back into place when the keyboard closes. Switching tabs starts at the top of the page.
+
+---
+
 ## [0.7.1] — 2026-12-12
 
 Fair rests for late arrivals and returning players.
@@ -562,7 +571,8 @@ the project moved to formal versioning.
 - Feedback channel piggybacks on GitHub's authentication for spam
   protection; no email address appears anywhere in the bundle.
 
-[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/padelmm/padelmm.github.io/compare/v0.6.4...v0.7.0
 [0.6.4]: https://github.com/padelmm/padelmm.github.io/compare/v0.6.3...v0.6.4

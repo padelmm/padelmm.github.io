@@ -107,7 +107,7 @@ export default function SessionMenu() {
   };
 
   return (
-    <div className="flex flex-col gap-3 px-4 pb-24 pt-4">
+    <div className="flex flex-col gap-3 px-4 pb-6 pt-4">
       <header>
         <h1 className="text-xl font-bold">Session</h1>
         <p className="text-xs text-slate-400">Finish, reset, or share with another host.</p>

@@ -36,6 +36,11 @@ export default function App() {
    * actions feed into.
    */
   const prevStatus = useRef(status);
+  const scrollRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo(0, 0);
+  }, [tab]);
 
   useEffect(() => {
     setShowSplash(!introStorage.has());
@@ -50,32 +55,34 @@ export default function App() {
 
   if (showSplash) {
     return (
-      <main className="mx-auto max-w-md">
+      <div className="app-shell">
         <UpdateBanner />
-        <Splash
-          onContinue={() => {
-            introStorage.mark();
-            setShowSplash(false);
-          }}
-        />
-      </main>
+        <main className="app-scroll">
+          <Splash
+            onContinue={() => {
+              introStorage.mark();
+              setShowSplash(false);
+            }}
+          />
+        </main>
+      </div>
     );
   }
 
   if (status === 'setup') {
     return (
-      <main className="mx-auto max-w-md">
+      <div className="app-shell">
         <UpdateBanner />
         <Setup />
-      </main>
+      </div>
     );
   }
 
   return (
-    <div className="mx-auto flex min-h-[100dvh] max-w-md flex-col">
+    <div className="app-shell">
       <UpdateBanner />
       <AppHeader />
-      <main className="flex-1">
+      <main ref={scrollRef} className="app-scroll">
         {tab === 'play' && <Play />}
         {tab === 'players' && <Players />}
         {tab === 'ranking' && <Ranking />}
@@ -84,8 +91,8 @@ export default function App() {
       </main>
 
       {/* Bottom dock: Round action bar (when on Play tab) stacks flush above
-          the tab nav — no absolute offset math, works on any screen size. */}
-      <footer className="fixed inset-x-0 bottom-0 z-20 mx-auto flex w-full max-w-md flex-col border-t border-white/10 bg-bl-navy/85 backdrop-blur-md">
+          the tab nav. In normal flow, not position:fixed — see `.app-shell`. */}
+      <footer className="z-20 flex w-full shrink-0 flex-col border-t border-white/10 bg-bl-navy/85 backdrop-blur-md">
         {tab === 'play' && <PlayBottomBar />}
         <nav className="flex justify-around pb-[max(env(safe-area-inset-bottom),0.25rem)] pt-2">
           {tabs.map((t) => {
