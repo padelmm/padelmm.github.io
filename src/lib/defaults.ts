@@ -135,10 +135,12 @@ export const APP_DEFAULTS = {
   minPlayers: 4,
 
   /**
-   * Maximum players that can be added to the roster. 16 = four full
-   * courts of doubles; raising this requires also bumping
-   * `courtsOptions` so all players can be put on a court.
+   * Default roster room beyond full courts: the limit is
+   * courts × 4 + this, so at most this many rest each round.
    */
+  restingPlayers: 4,
+
+  /** Ceiling for the host-set roster limit (Settings → Max players). */
   maxPlayers: 80,
 
   // --- Manual game entry -------------------------------------------------
@@ -164,6 +166,20 @@ export function defaultSessionConfig(): SessionConfig {
     avoidImmediateRepeat: APP_DEFAULTS.avoidImmediateRepeat,
     tournament: APP_DEFAULTS.tournament,
   };
+}
+
+/** Roster limit when the host hasn't set one: full courts plus a few resting. */
+export function autoMaxPlayers(courts: number): number {
+  return courts * 4 + APP_DEFAULTS.restingPlayers;
+}
+
+export function clampMaxPlayers(n: number): number {
+  return Math.min(APP_DEFAULTS.maxPlayers, Math.max(APP_DEFAULTS.minPlayers, Math.round(n)));
+}
+
+/** Effective roster limit for a session. */
+export function maxPlayersFor(config: Pick<SessionConfig, 'maxCourts' | 'maxPlayers'>): number {
+  return clampMaxPlayers(config.maxPlayers ?? autoMaxPlayers(config.maxCourts));
 }
 
 export function isValidTournament(t: string): t is TournamentType {

@@ -2,8 +2,10 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import {
   APP_DEFAULTS,
+  clampMaxPlayers,
   defaultSessionConfig,
   isValidTournament,
+  maxPlayersFor,
   normalisePointsPerGame,
 } from './defaults';
 import { applyPlayerRename, isDuplicatePlayerName, sortPlayersByName } from './players';
@@ -161,10 +163,7 @@ export const useSession = create<SessionStore>()(
         const name = rawName.trim();
         if (!name) return;
         const state = get();
-        // Hard cap from defaults — keeps store logic in sync with the
-        // Setup screen's "you've hit the roster max" notice and means
-        // raising the limit is a one-line change in `defaults.ts`.
-        if (state.players.length >= APP_DEFAULTS.maxPlayers) return;
+        if (state.players.length >= maxPlayersFor(state.config)) return;
         if (isDuplicatePlayerName(state.players, name)) return;
         const player: Player = { id: newId(), name, status: 'active', bonus: 0 };
         set({ players: sortPlayersByName([...state.players, player]) });
@@ -515,6 +514,11 @@ export const useSession = create<SessionStore>()(
         const next = { ...get().config, ...patch };
         if (patch.targetTotal !== undefined) {
           next.targetTotal = normalisePointsPerGame(patch.targetTotal);
+        }
+        if (patch.maxPlayers !== undefined) {
+          next.maxPlayers = clampMaxPlayers(patch.maxPlayers);
+        } else if ('maxPlayers' in patch) {
+          delete next.maxPlayers;
         }
         if (patch.tournament !== undefined && !isValidTournament(patch.tournament)) {
           next.tournament = APP_DEFAULTS.tournament;

@@ -36,9 +36,11 @@ internet.
 
 1. **Open the app.** Tap **Tap to start** on the welcome screen.
 2. **Add players.** Type a name, tap **Add**. The field stays focused, so
-   the next name can be typed immediately. Repeat for everyone (4–16).
-3. (Optional) Pick **Max courts** (1–3) and toggle *Avoid same partners in
-   consecutive rounds*.
+   the next name can be typed immediately. Repeat for everyone (at least 4).
+3. (Optional) Pick **Number of courts** (1–12) and toggle *Avoid same partners
+   in consecutive rounds*. **Max players** follows the courts — courts × 4 + 4,
+   so at most four rest each round (2 courts → 12) — but you can set any
+   number from 4 to 80, or tap **Back to auto**.
 4. Tap **Start session**.
 5. Tap **Generate first round** to draw teams. Set each court's score and
    tap **Save score**. When every court is saved, tap **Generate next

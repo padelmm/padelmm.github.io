@@ -18,6 +18,18 @@ Nothing yet.
 
 ---
 
+## [0.8.1] — 2026-12-12
+
+Roster limit follows the courts.
+
+### Added
+- **Max players** setting (Settings, on Setup and the Session tab). By default the roster limit is courts × 4 + 4, so at most four players rest each round (2 courts → 12). The host can set any number from 4 to 80; **Back to auto** returns to the default.
+
+### Fixed
+- The Players tab no longer stops at 16 players regardless of courts; it uses the same limit as Setup.
+
+---
+
 ## [0.8.0] — 2026-12-12
 
 Remove players mid-session.
@@ -594,7 +606,8 @@ the project moved to formal versioning.
 - Feedback channel piggybacks on GitHub's authentication for spam
   protection; no email address appears anywhere in the bundle.
 
-[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/padelmm/padelmm.github.io/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.3...v0.8.0
 [0.7.3]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.1...v0.7.2

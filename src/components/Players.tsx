@@ -3,6 +3,7 @@ import MixAmericanoGenderBanner from './MixAmericanoGenderBanner';
 import PlayerNameField from './PlayerNameField';
 import SwipeToDelete from './SwipeToDelete';
 import { useSession } from '../lib/store';
+import { maxPlayersFor } from '../lib/defaults';
 import type { PlayerGender, PlayerStatus } from '../lib/types';
 
 const statusLabel: Record<PlayerStatus, string> = {
@@ -25,6 +26,7 @@ export default function Players() {
   const addPlayer = useSession((s) => s.addPlayer);
   const deletePlayer = useSession((s) => s.deletePlayer);
   const mixAmericano = config.tournament === 'mix-americano';
+  const maxPlayers = maxPlayersFor(config);
 
   const [openId, setOpenId] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
@@ -51,7 +53,7 @@ export default function Players() {
   const duplicate = players.some(
     (p) => p.name.toLowerCase() === trimmed.toLowerCase() && trimmed.length > 0,
   );
-  const canAdd = trimmed.length > 0 && !duplicate && players.length < 16;
+  const canAdd = trimmed.length > 0 && !duplicate && players.length < maxPlayers;
 
   const refocusName = () => {
     const el = nameRef.current;
@@ -125,8 +127,10 @@ export default function Players() {
         {duplicate && trimmed.length > 0 && (
           <p className="mt-1.5 text-2xs text-amber-300">Name already in the list.</p>
         )}
-        {players.length >= 16 && (
-          <p className="mt-1.5 text-2xs text-amber-300">Maximum is 16 players.</p>
+        {players.length >= maxPlayers && (
+          <p className="mt-1.5 text-2xs text-amber-300">
+            Maximum is {maxPlayers} players. Change it under Session → Settings → Max players.
+          </p>
         )}
         <p className="mt-2 text-3xs text-slate-500">
           Tip: to replace a player on the court, add the new player here, go to{' '}

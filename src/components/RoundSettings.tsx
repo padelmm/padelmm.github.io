@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useSession } from '../lib/store';
 import {
   APP_DEFAULTS,
+  autoMaxPlayers,
+  maxPlayersFor,
   normalisePointsPerGame,
   TOURNAMENT_OPTIONS,
   tournamentLabel,
@@ -32,6 +34,7 @@ interface Props {
  *  - Points per game (16 / 24 / 32 preset chips + a typeable Custom
  *    even stepper from 6 to 98).
  *  - Number of courts (1–12 stepper).
+ *  - Max players (auto courts × 4 + 4 until the host sets a number).
  *  - Avoid same partners in consecutive rounds (toggle).
  *
  * Lives in two places:
@@ -48,7 +51,9 @@ interface Props {
 export default function RoundSettings({ showLiveAdvice = false }: Props) {
   const config = useSession((s) => s.config);
   const rounds = useSession((s) => s.rounds);
+  const players = useSession((s) => s.players);
   const setConfig = useSession((s) => s.setConfig);
+  const maxPlayers = maxPlayersFor(config);
   const [pendingTournament, setPendingTournament] = useState<TournamentType | null>(null);
 
   const hasRecordedGames = rounds.some((r) => r.games.some((g) => g.recorded));
@@ -124,8 +129,8 @@ export default function RoundSettings({ showLiveAdvice = false }: Props) {
         {showLiveAdvice && hasRecordedGames && (
           <p className="rounded-lg border border-amber-400/25 bg-amber-500/10 px-2.5 py-2 text-2xs text-amber-100/90">
             Games already played — changing format only affects{' '}
-            <span className="font-medium">new</span> rounds. Past draws stay as they
-            were. Tap another format twice to confirm.
+            <span className="font-medium">new</span> rounds. Past draws stay as they were. Tap
+            another format twice to confirm.
           </p>
         )}
         {pendingTournament && (
@@ -143,9 +148,7 @@ export default function RoundSettings({ showLiveAdvice = false }: Props) {
       <div className="mt-4 flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3 text-sm">
           <span>Points per game</span>
-          <span className="text-3xs uppercase tracking-wider text-slate-500">
-            sum
-          </span>
+          <span className="text-3xs uppercase tracking-wider text-slate-500">sum</span>
         </div>
         <div className="flex flex-wrap gap-1">
           {APP_DEFAULTS.pointsPerGameOptions.map((n) => {
@@ -196,8 +199,7 @@ export default function RoundSettings({ showLiveAdvice = false }: Props) {
             <span className="text-slate-400">
               Custom value
               <span className="ml-2 text-3xs uppercase tracking-wider text-slate-500">
-                {APP_DEFAULTS.pointsPerGameMin}–{APP_DEFAULTS.pointsPerGameMax} ·
-                even
+                {APP_DEFAULTS.pointsPerGameMin}–{APP_DEFAULTS.pointsPerGameMax} · even
               </span>
             </span>
             <NumberStepper
@@ -224,6 +226,43 @@ export default function RoundSettings({ showLiveAdvice = false }: Props) {
         />
       </div>
 
+      <div className="mt-4 flex items-center justify-between gap-3 text-sm">
+        <span>Max players</span>
+        <NumberStepper
+          value={maxPlayers}
+          min={APP_DEFAULTS.minPlayers}
+          max={APP_DEFAULTS.maxPlayers}
+          step={1}
+          onChange={(n) => setConfig({ maxPlayers: n })}
+          aria-label="Max players"
+        />
+      </div>
+      <p className="mt-1.5 text-2xs text-slate-400">
+        {config.maxPlayers === undefined ? (
+          <>
+            Auto: {config.maxCourts} {config.maxCourts === 1 ? 'court' : 'courts'} × 4 +{' '}
+            {APP_DEFAULTS.restingPlayers}, so at most {APP_DEFAULTS.restingPlayers} rest each round.
+          </>
+        ) : (
+          <>
+            Set by you.{' '}
+            <button
+              type="button"
+              onClick={() => setConfig({ maxPlayers: undefined })}
+              className="font-medium text-cyan-300 underline-offset-2 active:underline"
+            >
+              Back to auto ({autoMaxPlayers(config.maxCourts)})
+            </button>
+          </>
+        )}
+      </p>
+      {players.length > maxPlayers && (
+        <p className="mt-1 text-2xs text-amber-200/90">
+          The roster already has {players.length} players. Nobody is removed, but no one new can be
+          added until it's below {maxPlayers}.
+        </p>
+      )}
+
       <label className="mt-4 flex cursor-pointer items-center justify-between gap-3">
         <span className="text-sm">Avoid same partners in consecutive rounds</span>
         <input
@@ -236,8 +275,8 @@ export default function RoundSettings({ showLiveAdvice = false }: Props) {
 
       {showLiveAdvice && (
         <p className="mt-4 rounded-lg border border-white/5 bg-white/5 px-3 py-2 text-2xs text-slate-400">
-          Changes apply to rounds generated from here on. Saved scores in past
-          rounds keep their original points target.
+          Changes apply to rounds generated from here on. Saved scores in past rounds keep their
+          original points target.
         </p>
       )}
     </section>

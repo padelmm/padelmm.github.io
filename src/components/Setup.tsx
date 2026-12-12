@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useSession } from '../lib/store';
-import { APP_DEFAULTS } from '../lib/defaults';
+import { APP_DEFAULTS, maxPlayersFor } from '../lib/defaults';
 import { useTheme } from '../lib/use-theme';
 import ImportSessionForm from './ImportSessionForm';
 import PlayerNameField from './PlayerNameField';
@@ -25,7 +25,8 @@ export default function Setup() {
   const duplicate = players.some(
     (p) => p.name.toLowerCase() === trimmed.toLowerCase() && trimmed.length > 0,
   );
-  const canAdd = trimmed.length > 0 && !duplicate && players.length < APP_DEFAULTS.maxPlayers;
+  const maxPlayers = maxPlayersFor(config);
+  const canAdd = trimmed.length > 0 && !duplicate && players.length < maxPlayers;
   const canStart = players.length >= APP_DEFAULTS.minPlayers;
 
   const refocusName = () => {
@@ -130,9 +131,9 @@ export default function Setup() {
           {duplicate && trimmed.length > 0 && (
             <p className="mt-2 text-xs text-amber-300">Name already in the list.</p>
           )}
-          {players.length >= APP_DEFAULTS.maxPlayers && (
+          {players.length >= maxPlayers && (
             <p className="mt-2 text-xs text-amber-300">
-              Maximum is {APP_DEFAULTS.maxPlayers} players.
+              Maximum is {maxPlayers} players. Change it under Settings → Max players.
             </p>
           )}
         </section>
@@ -141,7 +142,7 @@ export default function Setup() {
           <div className="mb-2 flex items-baseline justify-between">
             <h2 className="text-lg font-semibold">Players</h2>
             <span className="text-xs text-slate-400">
-              {players.length} / {APP_DEFAULTS.maxPlayers} ·{' '}
+              {players.length} / {maxPlayers} ·{' '}
               {Math.min(config.maxCourts, Math.floor(players.length / 4))} courts
             </span>
           </div>

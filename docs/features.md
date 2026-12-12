@@ -14,6 +14,7 @@ The welcome / About tagline lives separately in
 - **Points per game** — preset 16 / 24 / 32 or a custom even value
   (6–98).
 - **Courts** — 1–12; the generator uses as many as players allow.
+- **Max players** — courts × 4 + 4 by default (at most four resting); the host can set 4–80.
 - **Tournament format** — Americano (fair rotation: even rests and
   partners), Mexicano (courts by ranking), or Mix Americano (mixed
   M+F teams).

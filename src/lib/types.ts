@@ -57,6 +57,8 @@ export interface Round {
 export interface SessionConfig {
   targetTotal: number;
   maxCourts: number;
+  /** Roster limit set by the host; absent means courts × 4 + 4 (see `maxPlayersFor`). */
+  maxPlayers?: number;
   avoidImmediateRepeat: boolean;
   tournament: TournamentType;
 }
