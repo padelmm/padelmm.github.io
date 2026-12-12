@@ -8,6 +8,12 @@ interface Props {
   onDelete: () => void;
   /** Accessible name for the delete button, e.g. "Delete Anna". */
   label: string;
+  /**
+   * When set, deleting isn't possible right now: the action shows this
+   * text instead of Delete, and a tap calls `onDelete` straight away so
+   * the caller can explain why.
+   */
+  blockedLabel?: string;
   /** Classes for the sliding card (background, padding, ring…). */
   className?: string;
   children: ReactNode;
@@ -15,7 +21,7 @@ interface Props {
 
 /**
  * Card that slides left to reveal a Delete button. The first tap on
- * Delete turns it into "Sure?" for 3 s; the second tap deletes.
+ * Delete turns it into "Sure?" for 5 s; the second tap deletes.
  *
  * `touch-action: pan-y` leaves vertical scrolling to the browser, so a
  * drag only becomes a swipe once it is clearly horizontal.
@@ -25,6 +31,7 @@ export default function SwipeToDelete({
   onOpenChange,
   onDelete,
   label,
+  blockedLabel,
   className = '',
   children,
 }: Props) {
@@ -41,7 +48,7 @@ export default function SwipeToDelete({
 
   useEffect(() => {
     if (!confirming) return;
-    const t = window.setTimeout(() => setConfirming(false), 3000);
+    const t = window.setTimeout(() => setConfirming(false), 5000);
     return () => window.clearTimeout(t);
   }, [confirming]);
 
@@ -63,18 +70,30 @@ export default function SwipeToDelete({
         }
         style={{ width: ACTION_WIDTH }}
       >
-        <button
-          type="button"
-          tabIndex={open ? 0 : -1}
-          aria-label={confirming ? `Confirm: ${label}` : label}
-          onClick={() => (confirming ? onDelete() : setConfirming(true))}
-          className={
-            'flex-1 rounded-r-2xl text-sm font-semibold transition ' +
-            (confirming ? 'bg-rose-500 text-slate-900' : 'bg-rose-600/90 text-white')
-          }
-        >
-          {confirming ? 'Sure?' : 'Delete'}
-        </button>
+        {blockedLabel ? (
+          <button
+            type="button"
+            tabIndex={open ? 0 : -1}
+            aria-label={`${label}: ${blockedLabel}`}
+            onClick={onDelete}
+            className="flex-1 rounded-r-2xl bg-slate-600/90 px-2 text-sm font-semibold text-amber-200"
+          >
+            {blockedLabel}
+          </button>
+        ) : (
+          <button
+            type="button"
+            tabIndex={open ? 0 : -1}
+            aria-label={confirming ? `Confirm: ${label}` : label}
+            onClick={() => (confirming ? onDelete() : setConfirming(true))}
+            className={
+              'flex-1 rounded-r-2xl text-sm font-semibold transition ' +
+              (confirming ? 'bg-rose-500 text-slate-900' : 'bg-rose-600/90 text-white')
+            }
+          >
+            {confirming ? 'Sure?' : 'Delete'}
+          </button>
+        )}
       </div>
 
       <div

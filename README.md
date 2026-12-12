@@ -131,7 +131,7 @@ Manage the roster mid-session without leaving the game.
     stay on the board.
 
 - **Delete** — swipe a player's card left, tap **Delete**, then
-  **Sure?** within ~3 s. Their past games stay in History as
+  **Sure?** within ~5 s. Their past games stay in History as
   *Deleted player* and still count for the other three players; they
   disappear from the Ranking. Blocked while they're on a court whose
   score isn't saved yet (swap them out first). Use **Left** instead if

@@ -16,6 +16,11 @@ running an older minor version may not understand a newer code.
 
 Nothing yet.
 
+## [0.8.2] — 2026-12-12
+
+### Fixed
+- Deleting a player no longer looks like nothing happened. A player on a court whose score isn't saved shows **On court** instead of Delete, and the explanation (or the "deleted" confirmation) stays pinned at the top of the screen even when you're scrolled down the list. The **Sure?** step now waits 5 seconds instead of 3.
+
 ---
 
 ## [0.8.1] — 2026-12-12
@@ -606,7 +611,8 @@ the project moved to formal versioning.
 - Feedback channel piggybacks on GitHub's authentication for spam
   protection; no email address appears anywhere in the bundle.
 
-[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.8.2...HEAD
+[0.8.2]: https://github.com/padelmm/padelmm.github.io/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/padelmm/padelmm.github.io/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.3...v0.8.0
 [0.7.3]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.2...v0.7.3

@@ -25,6 +25,13 @@ export default function Players() {
   const setPlayerGender = useSession((s) => s.setPlayerGender);
   const addPlayer = useSession((s) => s.addPlayer);
   const deletePlayer = useSession((s) => s.deletePlayer);
+  const rounds = useSession((s) => s.rounds);
+  const lastRound = rounds[rounds.length - 1];
+  const onOpenCourt = new Set(
+    (lastRound?.games ?? [])
+      .filter((g) => !g.recorded)
+      .flatMap((g) => [...g.teamA.playerIds, ...g.teamB.playerIds]),
+  );
   const mixAmericano = config.tournament === 'mix-americano';
   const maxPlayers = maxPlayersFor(config);
 
@@ -37,7 +44,7 @@ export default function Players() {
     setNotice(
       res.ok
         ? `${playerName} deleted. Their past games stay in History.`
-        : `${playerName} is on a court in this round. Swap them out or save that score first.`,
+        : `${playerName} is on a court in this round. Save that court's score, or swap ${playerName} out on the Round tab, then delete.`,
     );
   };
 
@@ -140,7 +147,10 @@ export default function Players() {
       </section>
 
       {notice && (
-        <p role="status" className="glass rounded-xl px-3 py-2 text-xs text-amber-200">
+        <p
+          role="status"
+          className="glass-strong sticky top-2 z-20 rounded-xl px-3 py-2 text-xs text-amber-200 shadow-glass"
+        >
           {notice}
         </p>
       )}
@@ -158,6 +168,7 @@ export default function Players() {
               onOpenChange={(open) => setOpenId(open ? p.id : null)}
               onDelete={() => remove(p.id, p.name)}
               label={`Delete ${p.name}`}
+              blockedLabel={onOpenCourt.has(p.id) ? 'On court' : undefined}
               className={
                 'glass flex flex-col gap-2 rounded-2xl p-3 ' +
                 (needsGender ? 'ring-2 ring-inset ring-amber-400/50' : '')
