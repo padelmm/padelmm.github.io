@@ -1,5 +1,12 @@
 import type { Player, PlayerId } from './types';
 
+/** Shown in History for games of a player who was deleted mid-session. */
+export const DELETED_PLAYER_NAME = 'Deleted player';
+
+export function playerName(id: PlayerId, players: readonly Player[]): string {
+  return players.find((p) => p.id === id)?.name ?? DELETED_PLAYER_NAME;
+}
+
 /** Case-insensitive alphabetical order for roster lists. */
 export function sortPlayersByName(players: readonly Player[]): Player[] {
   return [...players].sort((a, b) =>

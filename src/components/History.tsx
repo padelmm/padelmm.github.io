@@ -1,15 +1,14 @@
 import { useMemo, useState } from 'react';
 import { tournamentLabel } from '../lib/defaults';
 import { useSession } from '../lib/store';
+import { playerName } from '../lib/players';
 import { scoreColor } from '../lib/score-color';
-import type { Player, PlayerId } from '../lib/types';
+import type { PlayerId } from '../lib/types';
 import ScoreSlider from './ScoreSlider';
 import PlayerSwapSheet from './PlayerSwapSheet';
 import AddGameSheet from './AddGameSheet';
 
-function nameOf(id: PlayerId, players: readonly Player[]): string {
-  return players.find((p) => p.id === id)?.name ?? '?';
-}
+const nameOf = playerName;
 
 function formatTime(ts: number): string {
   return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });

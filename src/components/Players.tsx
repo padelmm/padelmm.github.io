@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import MixAmericanoGenderBanner from './MixAmericanoGenderBanner';
 import PlayerNameField from './PlayerNameField';
+import SwipeToDelete from './SwipeToDelete';
 import { useSession } from '../lib/store';
 import type { PlayerGender, PlayerStatus } from '../lib/types';
 
@@ -22,7 +23,27 @@ export default function Players() {
   const setPlayerStatus = useSession((s) => s.setPlayerStatus);
   const setPlayerGender = useSession((s) => s.setPlayerGender);
   const addPlayer = useSession((s) => s.addPlayer);
+  const deletePlayer = useSession((s) => s.deletePlayer);
   const mixAmericano = config.tournament === 'mix-americano';
+
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [notice, setNotice] = useState('');
+
+  const remove = (id: string, playerName: string) => {
+    const res = deletePlayer(id);
+    setOpenId(null);
+    setNotice(
+      res.ok
+        ? `${playerName} deleted. Their past games stay in History.`
+        : `${playerName} is on a court in this round. Swap them out or save that score first.`,
+    );
+  };
+
+  useEffect(() => {
+    if (!notice) return;
+    const t = window.setTimeout(() => setNotice(''), 4000);
+    return () => window.clearTimeout(t);
+  }, [notice]);
 
   const [name, setName] = useState('');
   const nameRef = useRef<HTMLInputElement>(null);
@@ -109,87 +130,96 @@ export default function Players() {
         )}
         <p className="mt-2 text-3xs text-slate-500">
           Tip: to replace a player on the court, add the new player here, go to{' '}
-          <span className="text-cyan-300">Round</span>, tap the departing player's chip
-          and choose the new one from the list.
+          <span className="text-cyan-300">Round</span>, tap the departing player's chip and choose
+          the new one from the list.
         </p>
       </section>
+
+      {notice && (
+        <p role="status" className="glass rounded-xl px-3 py-2 text-xs text-amber-200">
+          {notice}
+        </p>
+      )}
+
+      <p className="-mb-1 px-1 text-3xs text-slate-500">Swipe a player left to delete.</p>
 
       <ul className="flex flex-col gap-2">
         {players.map((p) => {
           const needsGender =
-            mixAmericano &&
-            p.status === 'active' &&
-            p.gender !== 'm' &&
-            p.gender !== 'f';
+            mixAmericano && p.status === 'active' && p.gender !== 'm' && p.gender !== 'f';
           return (
-          <li
-            key={p.id}
-            className={
-              'glass flex flex-col gap-2 rounded-2xl p-3 ' +
-              (needsGender ? 'ring-2 ring-amber-400/50' : '')
-            }
-          >
-            <div className="flex items-center gap-2">
-              <PlayerNameField
-                playerId={p.id}
-                name={p.name}
-                aria-label={`Rename ${p.name}`}
-                className="min-w-0 w-full rounded-lg bg-transparent px-1 py-1 text-base font-medium text-slate-100 focus:bg-black/30 focus:outline-none focus:ring-1 focus:ring-cyan-400/40"
-              />
-              <span
-                className={
-                  'shrink-0 rounded-full px-2 py-0.5 text-3xs font-semibold uppercase tracking-wider ring-1 ' +
-                  statusClasses[p.status]
-                }
-              >
-                {statusLabel[p.status]}
-              </span>
-            </div>
-            {mixAmericano && (
+            <SwipeToDelete
+              key={p.id}
+              open={openId === p.id}
+              onOpenChange={(open) => setOpenId(open ? p.id : null)}
+              onDelete={() => remove(p.id, p.name)}
+              label={`Delete ${p.name}`}
+              className={
+                'glass flex flex-col gap-2 rounded-2xl p-3 ' +
+                (needsGender ? 'ring-2 ring-inset ring-amber-400/50' : '')
+              }
+            >
               <div className="flex items-center gap-2">
-                <span className="text-3xs uppercase tracking-wider text-slate-500">Gender</span>
-                <div className="flex flex-1 gap-1.5">
-                  {(
-                    [
-                      { id: 'm' as PlayerGender, label: 'M' },
-                      { id: 'f' as PlayerGender, label: 'F' },
-                    ] as const
-                  ).map((g) => (
-                    <button
-                      key={g.id}
-                      type="button"
-                      onClick={() => setPlayerGender(p.id, g.id)}
-                      className={
-                        'flex-1 rounded-lg border py-1.5 text-xs font-semibold transition active:scale-95 ' +
-                        (p.gender === g.id
-                          ? 'border-cyan-400 bg-cyan-500/80 text-slate-900 shadow-lcd'
-                          : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10')
-                      }
-                    >
-                      {g.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-            <div className="grid grid-cols-3 gap-2">
-              {(['active', 'paused', 'left'] as PlayerStatus[]).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => setPlayerStatus(p.id, s)}
+                <PlayerNameField
+                  playerId={p.id}
+                  name={p.name}
+                  aria-label={`Rename ${p.name}`}
+                  className="min-w-0 w-full rounded-lg bg-transparent px-1 py-1 text-base font-medium text-slate-100 focus:bg-black/30 focus:outline-none focus:ring-1 focus:ring-cyan-400/40"
+                />
+                <span
                   className={
-                    'rounded-lg border px-2 py-2 text-xs font-medium transition active:scale-95 ' +
-                    (p.status === s
-                      ? 'border-cyan-400 bg-cyan-500/80 text-slate-900 shadow-lcd'
-                      : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10')
+                    'shrink-0 rounded-full px-2 py-0.5 text-3xs font-semibold uppercase tracking-wider ring-1 ' +
+                    statusClasses[p.status]
                   }
                 >
-                  {statusLabel[s]}
-                </button>
-              ))}
-            </div>
-          </li>
+                  {statusLabel[p.status]}
+                </span>
+              </div>
+              {mixAmericano && (
+                <div className="flex items-center gap-2">
+                  <span className="text-3xs uppercase tracking-wider text-slate-500">Gender</span>
+                  <div className="flex flex-1 gap-1.5">
+                    {(
+                      [
+                        { id: 'm' as PlayerGender, label: 'M' },
+                        { id: 'f' as PlayerGender, label: 'F' },
+                      ] as const
+                    ).map((g) => (
+                      <button
+                        key={g.id}
+                        type="button"
+                        onClick={() => setPlayerGender(p.id, g.id)}
+                        className={
+                          'flex-1 rounded-lg border py-1.5 text-xs font-semibold transition active:scale-95 ' +
+                          (p.gender === g.id
+                            ? 'border-cyan-400 bg-cyan-500/80 text-slate-900 shadow-lcd'
+                            : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10')
+                        }
+                      >
+                        {g.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div className="grid grid-cols-3 gap-2">
+                {(['active', 'paused', 'left'] as PlayerStatus[]).map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setPlayerStatus(p.id, s)}
+                    className={
+                      'rounded-lg border px-2 py-2 text-xs font-medium transition active:scale-95 ' +
+                      (p.status === s
+                        ? 'border-cyan-400 bg-cyan-500/80 text-slate-900 shadow-lcd'
+                        : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10')
+                    }
+                  >
+                    {statusLabel[s]}
+                  </button>
+                ))}
+              </div>
+            </SwipeToDelete>
           );
         })}
       </ul>

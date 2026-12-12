@@ -63,6 +63,12 @@ interface SessionActions {
     name: string,
   ) => { ok: boolean; reason?: 'empty' | 'duplicate' | 'missing' };
   removePlayer: (id: PlayerId) => void;
+  /**
+   * Remove a player at any stage. Their recorded games stay in History
+   * (shown as "Deleted player") and keep counting for everyone else.
+   * Refused while they are on a court whose score is not saved yet.
+   */
+  deletePlayer: (id: PlayerId) => { ok: true } | { ok: false; reason: 'on-court' };
   setPlayerStatus: (id: PlayerId, status: PlayerStatus) => void;
   setPlayerGender: (id: PlayerId, gender: PlayerGender) => void;
   startSession: () => void;
@@ -177,6 +183,28 @@ export const useSession = create<SessionStore>()(
         const { status, players } = get();
         if (status !== 'setup') return;
         set({ players: players.filter((p) => p.id !== id) });
+      },
+
+      deletePlayer: (id) => {
+        const { players, rounds } = get();
+        const last = rounds[rounds.length - 1];
+        const onOpenCourt = last?.games.some(
+          (g) =>
+            !g.recorded && [...g.teamA.playerIds, ...g.teamB.playerIds].includes(id),
+        );
+        if (onOpenCourt) return { ok: false, reason: 'on-court' };
+        const drawInProgress = last?.games.some((g) => !g.recorded) ?? false;
+        set({
+          players: players.filter((p) => p.id !== id),
+          rounds:
+            last && drawInProgress && last.restingPlayerIds.includes(id)
+              ? [
+                  ...rounds.slice(0, -1),
+                  { ...last, restingPlayerIds: last.restingPlayerIds.filter((r) => r !== id) },
+                ]
+              : rounds,
+        });
+        return { ok: true };
       },
 
       setPlayerStatus: (id, status) => {

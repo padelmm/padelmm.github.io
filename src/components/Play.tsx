@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { snapshotRoundDraw, type RoundDrawSnapshot } from '../lib/round-draw';
 import { useSession } from '../lib/store';
-import type { Player, PlayerId, Round } from '../lib/types';
+import { playerName } from '../lib/players';
+import type { PlayerId, Round } from '../lib/types';
 import MixAmericanoGenderBanner from './MixAmericanoGenderBanner';
 import ScoreSlider from './ScoreSlider';
 import PlayerSwapSheet from './PlayerSwapSheet';
 
-function nameOf(id: PlayerId, players: readonly Player[]): string {
-  return players.find((p) => p.id === id)?.name ?? '?';
-}
+const nameOf = playerName;
 
 export default function Play() {
   const players = useSession((s) => s.players);

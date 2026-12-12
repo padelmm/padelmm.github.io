@@ -18,6 +18,15 @@ Nothing yet.
 
 ---
 
+## [0.8.0] — 2026-12-12
+
+Remove players mid-session.
+
+### Added
+- Delete a player during a session: swipe their card left on the Players tab, tap **Delete**, then **Sure?**. Their past games stay in History as "Deleted player" and still count for everyone else; they drop off the Ranking. Not possible while they are on a court whose score isn't saved yet.
+
+---
+
 ## [0.7.3] — 2026-12-12
 
 More room on screen and steadier panels on iPhone.
@@ -585,7 +594,8 @@ the project moved to formal versioning.
 - Feedback channel piggybacks on GitHub's authentication for spam
   protection; no email address appears anywhere in the bundle.
 
-[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.3...HEAD
+[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.3...v0.8.0
 [0.7.3]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.0...v0.7.1

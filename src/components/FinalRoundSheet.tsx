@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from 'react';
 import { useSession } from '../lib/store';
+import { playerName } from '../lib/players';
 import type { RankingMode } from '../lib/ranking-mode';
 import { previewFinalRound } from '../lib/teams';
-import type { Player, PlayerId } from '../lib/types';
 import Overlay from './Overlay';
 
 interface Props {
@@ -13,9 +13,7 @@ interface Props {
   onConfirm: () => void;
 }
 
-function nameOf(id: PlayerId, players: readonly Player[]): string {
-  return players.find((p) => p.id === id)?.name ?? '?';
-}
+const nameOf = playerName;
 
 /**
  * Confirmation sheet for the final round. Shows the proposed pairings

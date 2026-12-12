@@ -128,6 +128,13 @@ Manage the roster mid-session without leaving the game.
   - **Left** — has gone home. Skipped from rounds; their existing points
     stay on the board.
 
+- **Delete** — swipe a player's card left, tap **Delete**, then
+  **Sure?** within ~3 s. Their past games stay in History as
+  *Deleted player* and still count for the other three players; they
+  disappear from the Ranking. Blocked while they're on a court whose
+  score isn't saved yet (swap them out first). Use **Left** instead if
+  you want to keep their points on the board.
+
 Toggle status back to **Active** at any time to bring someone back in.
 Late arrivals and returning players play the very next round, then
 join the normal rest rotation. Rounds they missed are not "banked", so
