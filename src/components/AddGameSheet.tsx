@@ -3,6 +3,7 @@ import { useSession } from '../lib/store';
 import { APP_DEFAULTS } from '../lib/defaults';
 import type { PlayerId } from '../lib/types';
 import ScoreSlider from './ScoreSlider';
+import Overlay from './Overlay';
 
 interface Props {
   /** Round to append the manual game to. */
@@ -128,8 +129,8 @@ export default function AddGameSheet({ roundId, onClose, onResult }: Props) {
   };
 
   return (
-    <div
-      className="fade-in fixed inset-0 z-40 flex items-end justify-center bg-black/50 backdrop-blur-sm"
+    <Overlay
+      className="fade-in z-40 flex items-end justify-center bg-black/50 backdrop-blur-sm"
       onClick={onClose}
       role="presentation"
     >
@@ -251,6 +252,6 @@ export default function AddGameSheet({ roundId, onClose, onResult }: Props) {
           </button>
         </div>
       </div>
-    </div>
+    </Overlay>
   );
 }

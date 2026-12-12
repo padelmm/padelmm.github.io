@@ -3,6 +3,7 @@ import { useSession } from '../lib/store';
 import { copyToClipboard, exportSession, type ExportResult } from '../lib/share';
 import { usePwa } from '../lib/pwa';
 import ImportSessionForm from './ImportSessionForm';
+import Overlay from './Overlay';
 import RoundSettings from './RoundSettings';
 import Splash from './Splash';
 import ThemeToggle from './ThemeToggle';
@@ -301,20 +302,20 @@ export default function SessionMenu() {
       </button>
 
       {aboutOpen && (
-        <div
+        <Overlay
           role="dialog"
           aria-modal="true"
           aria-label="About Blue Lions Mix & Match"
-          className="fixed inset-0 z-50 overflow-y-auto bg-bl-navy/95 backdrop-blur-md"
+          className="z-50 overflow-y-auto bg-bl-navy/95 backdrop-blur-md"
         >
-          <div className="mx-auto max-w-md">
+          <div className="mx-auto h-full max-w-md">
             <Splash
               buttonLabel="Close"
               onContinue={() => setAboutOpen(false)}
               showFeedback
             />
           </div>
-        </div>
+        </Overlay>
       )}
     </div>
   );

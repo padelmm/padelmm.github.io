@@ -18,6 +18,20 @@ Nothing yet.
 
 ---
 
+## [0.7.3] — 2026-12-12
+
+More room on screen and steadier panels on iPhone.
+
+### Changed
+- The top bar with the Blue Lions logo folds away when you scroll down and comes back at the top of the page, freeing space for courts and lists.
+
+### Fixed
+- About and the bottom sheets (swap, add game, final round) no longer scroll the page behind them; the panel itself scrolls when it is taller than the screen.
+- The "Blue Lions" label in the top bar is larger, fully opaque, and sits a little lower under the iPhone status bar, so it reads clearly.
+- Home Screen app on iPhone: the tab bar no longer has an empty band under it. iOS made the app frame one status bar shorter than the screen; it now fills the screen.
+
+---
+
 ## [0.7.2] — 2026-12-12
 
 Bottom bars stay at the bottom on iPhone.
@@ -571,7 +585,8 @@ the project moved to formal versioning.
 - Feedback channel piggybacks on GitHub's authentication for spam
   protection; no email address appears anywhere in the bundle.
 
-[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.3...HEAD
+[0.7.3]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/padelmm/padelmm.github.io/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/padelmm/padelmm.github.io/compare/v0.6.4...v0.7.0

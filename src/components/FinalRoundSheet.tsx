@@ -3,6 +3,7 @@ import { useSession } from '../lib/store';
 import type { RankingMode } from '../lib/ranking-mode';
 import { previewFinalRound } from '../lib/teams';
 import type { Player, PlayerId } from '../lib/types';
+import Overlay from './Overlay';
 
 interface Props {
   open: boolean;
@@ -44,8 +45,8 @@ export default function FinalRoundSheet({ open, mode, onClose, onConfirm }: Prop
   if (!open) return null;
 
   return (
-    <div
-      className="fade-in fixed inset-0 z-40 flex items-end justify-center bg-black/55 backdrop-blur-sm"
+    <Overlay
+      className="fade-in z-40 flex items-end justify-center bg-black/55 backdrop-blur-sm"
       onClick={onClose}
       role="presentation"
     >
@@ -81,7 +82,7 @@ export default function FinalRoundSheet({ open, mode, onClose, onConfirm }: Prop
               Court 1 is the strongest court.
             </p>
 
-            <ol className="mb-4 max-h-[55vh] space-y-2 overflow-y-auto pr-1">
+            <ol className="mb-4 max-h-[55vh] space-y-2 overflow-y-auto overscroll-contain pr-1">
               {preview.courts.map((c) => (
                 <li
                   key={c.court}
@@ -141,6 +142,6 @@ export default function FinalRoundSheet({ open, mode, onClose, onConfirm }: Prop
           </p>
         )}
       </div>
-    </div>
+    </Overlay>
   );
 }

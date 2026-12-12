@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useSession } from '../lib/store';
 import type { PlayerId } from '../lib/types';
+import Overlay from './Overlay';
 
 interface Props {
   open: boolean;
@@ -49,8 +50,8 @@ export default function PlayerSwapSheet({ open, fromPlayerId, onClose, onSwap, r
   const candidates = players.filter((p) => p.id !== fromPlayerId);
 
   return (
-    <div
-      className="fade-in fixed inset-0 z-40 flex items-end justify-center bg-black/50 backdrop-blur-sm"
+    <Overlay
+      className="fade-in z-40 flex items-end justify-center bg-black/50 backdrop-blur-sm"
       onClick={onClose}
       role="presentation"
     >
@@ -75,7 +76,7 @@ export default function PlayerSwapSheet({ open, fromPlayerId, onClose, onSwap, r
           </button>
         </header>
 
-        <ul className="max-h-[60vh] flex-col gap-2 overflow-y-auto">
+        <ul className="max-h-[60vh] flex-col gap-2 overflow-y-auto overscroll-contain">
           {candidates.map((p) => {
             const pos = positionFor(p.id);
             const isResting = pos === 'resting';
@@ -120,6 +121,6 @@ export default function PlayerSwapSheet({ open, fromPlayerId, onClose, onSwap, r
           })}
         </ul>
       </div>
-    </div>
+    </Overlay>
   );
 }

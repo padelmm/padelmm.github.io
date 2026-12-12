@@ -37,10 +37,23 @@ export default function App() {
    */
   const prevStatus = useRef(status);
   const scrollRef = useRef<HTMLElement>(null);
+  const [headerCollapsed, setHeaderCollapsed] = useState(false);
 
   useEffect(() => {
     scrollRef.current?.scrollTo(0, 0);
+    setHeaderCollapsed(false);
   }, [tab]);
+
+  // Hysteresis plus a minimum scroll range: folding the header makes the
+  // scroller taller, which on a barely-scrollable page would pull it back
+  // to the top and flicker.
+  const onMainScroll = (e: React.UIEvent<HTMLElement>) => {
+    const el = e.currentTarget;
+    if (el.scrollTop <= 8) setHeaderCollapsed(false);
+    else if (el.scrollTop > 40 && el.scrollHeight - el.clientHeight > 120) {
+      setHeaderCollapsed(true);
+    }
+  };
 
   useEffect(() => {
     setShowSplash(!introStorage.has());
@@ -81,8 +94,8 @@ export default function App() {
   return (
     <div className="app-shell">
       <UpdateBanner />
-      <AppHeader />
-      <main ref={scrollRef} className="app-scroll">
+      <AppHeader collapsed={headerCollapsed} />
+      <main ref={scrollRef} onScroll={onMainScroll} className="app-scroll">
         {tab === 'play' && <Play />}
         {tab === 'players' && <Players />}
         {tab === 'ranking' && <Ranking />}
